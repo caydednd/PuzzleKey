@@ -152,6 +152,9 @@ export class PuzzleDialog extends ApplicationV2 {
 
   static async onReset() {
     this.message = null;
+    // Some puzzles hold what the player has set up so far on the app, so that
+    // a wrong answer does not wipe it. Reset is where that is thrown away.
+    getType(getLock(this.document)?.type).reset?.(this);
     await this.render();
   }
 }
