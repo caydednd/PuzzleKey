@@ -537,6 +537,9 @@
 
 .puzzlekey .pk-rotate-tile {
   aspect-ratio: 1;
+  width: 100%;
+  min-width: 0;
+  height: auto;
   padding: 0;
   border: 1px solid var(--color-border-dark-primary, #666);
   border-radius: 2px;
@@ -570,6 +573,9 @@
 
 .puzzlekey .pk-slide-cell {
   aspect-ratio: 1;
+  width: 100%;
+  min-width: 0;
+  height: auto;
   padding: 0;
   border: 1px solid var(--color-border-dark-primary, #666);
   border-radius: 2px;
@@ -765,6 +771,8 @@
 
 .puzzlekey .pk-nono-cell {
   aspect-ratio: 1;
+  width: 100%;
+  height: auto;
   min-width: 1.6rem;
   padding: 0;
   border: 1px solid var(--color-border-dark-primary, #666);

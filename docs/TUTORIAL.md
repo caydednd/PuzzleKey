@@ -356,6 +356,10 @@ dass die Lücken schon da sind.
 | **Groß- und Kleinschreibung beachten** (*Case sensitive*) | Aus: `rose` zählt wie `Rose`. An: es muss genau stimmen. |
 | **Vorschau** (*Preview*) | Zeigt dir die Lösungswörter in ihrer Reihenfolge. |
 
+So sieht der Text für die Spieler aus – jede Lücke ist ein Eingabefeld:
+
+![Lückentext in der Spieleransicht](images/16-lueckentext-spieleransicht.png)
+
 Leerzeichen am Anfang und Ende einer Eingabe stören nie. Mindestens eine Lücke
 muss es geben, und leere Klammern (`[]`) nimmt das Rätsel nicht an.
 
@@ -381,6 +385,8 @@ In der Spieleransicht liegen die Symbole als Tasten unter einer Reihe von
 Feldern; jeder Druck legt ein Symbol ins nächste Feld, **Zurück** (*Undo*) nimmt
 das letzte wieder weg.
 
+![Symbol-Tastenfeld in der Spieleransicht](images/17-symbole-spieleransicht.png)
+
 Gut für: Götterzeichen an einer Tempeltür, Runen auf einem Grabmal, eine
 Klingelfolge, die irgendwo notiert steht.
 
@@ -397,6 +403,8 @@ stellen sie durch Klicken wieder gerade.
 Jeder Klick dreht eine Kachel um 90 Grad. Gelöst ist es, wenn **alle** Kacheln
 wieder gerade stehen; keine startet von allein richtig herum.
 
+![Kachel drehen in der Spieleransicht](images/18-kachel-drehen-spieleransicht.png)
+
 Gut für: ein Mosaik im Tempelboden, ein zerlegtes Wappen, ein Gemälde, das
 jemand zerschnitten hat.
 
@@ -412,6 +420,8 @@ Ordnung stimmt.
 
 Ein Klick auf eine Kachel neben der Lücke schiebt sie hinein. PuzzleKey mischt
 so, dass das Brett immer lösbar ist – und nie schon gelöst beginnt.
+
+![Schiebepuzzle in der Spieleransicht](images/19-schiebepuzzle-spieleransicht.png)
 
 Gut für: eine Schiebetür mit Mechanik, ein Steinrelief, einen Zeitvertreib
 zwischen zwei Kämpfen. Rechne mit ein paar Minuten am Tisch.
@@ -430,6 +440,8 @@ Unter der Scheibe steht für jeden Ring ein Paar Pfeile, links und rechts herum.
 Ein Ring, dessen Kerbe sitzt, färbt sich – so sieht die Gruppe ihren
 Fortschritt. Kein Ring startet an seinem Platz.
 
+![Ringe ausrichten in der Spieleransicht](images/20-ringe-spieleransicht.png)
+
 Gut für: ein Sternenschloss, ein astronomisches Gerät, das Tor einer
 Zwergenstadt.
 
@@ -446,6 +458,8 @@ dazwischen.
 Die rechte Spalte wird gemischt. Ein Klick links, ein Klick rechts, und die
 Linie steht; ein Klick auf einen verbundenen Eintrag löst sie wieder. Gelöst ist
 es, wenn **alle** Paare richtig verbunden sind.
+
+![Zuordnung in der Spieleransicht, ein Paar ist verbunden](images/21-zuordnung-spieleransicht.png)
 
 Gut für: Götter und ihre Zeichen, Kräuter und ihre Wirkung, Namen und Wappen,
 Verdächtige und ihre Alibis.
@@ -474,6 +488,8 @@ Ein Klick füllt ein Feld, der nächste macht ein Kreuz daraus (als Merkhilfe f�
 „hier bestimmt nicht"), der dritte leert es wieder. Gezählt werden nur die
 gefüllten Felder.
 
+![Logik-Raster in der Spieleransicht](images/22-logikraster-spieleransicht.png)
+
 Gut für: eine Karte, die erst beim Ausmalen Sinn ergibt, ein Siegel, ein
 Buchstabe als Hinweis auf das nächste Rätsel. Nichts für eilige Runden –
 Nonogramme brauchen Ruhe.
@@ -494,6 +510,8 @@ Anzeigefeld; **Zurück** (*Undo*) nimmt den letzten weg.
 
 > **Hinweis:** Manche Browser erlauben Ton erst, nachdem im Fenster einmal
 > geklickt wurde. Der erste Tastendruck bleibt deshalb hin und wieder stumm.
+
+![Melodie in der Spieleransicht](images/23-melodie-spieleransicht.png)
 
 Gut für: eine Spieluhr, eine Orgel in der Kapelle, ein Lied, das ein NSC
 vorgesummt hat.
