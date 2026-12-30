@@ -244,3 +244,9 @@
 .pk-is-locked {
   opacity: 0.9;
 }
+
+/* ApplicationV2 clips its content; without this the footer can end up
+   outside the window on a short screen. */
+.application.puzzlekey .window-content {
+  overflow-y: auto;
+}

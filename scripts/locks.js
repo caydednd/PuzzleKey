@@ -58,6 +58,14 @@ function revealLevel(lock) {
 }
 
 /**
+ * Tell any open window that this document's lock changed, so the GM's config
+ * sheet does not keep showing the state from before.
+ */
+function notifyChange(document) {
+  Hooks.callAll('puzzlekeyLockChanged', document);
+}
+
+/**
  * Close the lock. The ownership the document had is kept, so unlocking
  * restores exactly what the GM set up rather than a guess at it.
  */
@@ -79,6 +87,7 @@ export async function engage(document, lock) {
   }
 
   await document.update(patch);
+  notifyChange(document);
 }
 
 /** Open the lock and give the content back. */
@@ -103,7 +112,12 @@ export async function release(document, { solvedBy = null } = {}) {
     patch.hidden = document.getFlag(MODULE_ID, 'previousHidden') === true;
   }
 
+  // The saved state has served its purpose; leave no stale flags behind.
+  patch[`flags.${MODULE_ID}.-=previousOwnership`] = null;
+  patch[`flags.${MODULE_ID}.-=previousHidden`] = null;
+
   await document.update(patch);
+  notifyChange(document);
   await runMacro(lock.onSuccessMacro, { document, lock, solvedBy });
 
   const name = document.name ?? document.documentName;
@@ -129,6 +143,7 @@ export async function registerFailure(document, { by = null } = {}) {
   await document.update({
     [`flags.${MODULE_ID}.lock`]: { ...lock, attempts: exhausted ? 0 : attempts },
   });
+  notifyChange(document);
 
   if (exhausted) {
     await runMacro(lock.onFailureMacro, { document, lock, solvedBy: by });
@@ -170,6 +185,7 @@ export async function removeLock(document) {
   await document.unsetFlag(MODULE_ID, 'lock');
   await document.unsetFlag(MODULE_ID, 'previousOwnership');
   await document.unsetFlag(MODULE_ID, 'previousHidden');
+  notifyChange(document);
 }
 
 /** Every document in the world this module has a lock on. */

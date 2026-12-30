@@ -252,6 +252,19 @@ export class LockConfig extends ApplicationV2 {
   }
 }
 
+/**
+ * Locking, releasing or clearing a lock happens outside this window, so draw
+ * it again whenever the document changes instead of leaving a stale state on
+ * screen.
+ */
+Hooks.on('puzzlekeyLockChanged', (document) => {
+  const id = `puzzlekey-config-${String(document?.uuid).replace(/[^a-zA-Z0-9]/g, '-')}`;
+  const app = foundry.applications.instances?.get?.(id);
+  if (!app?.rendered) return;
+  app.draft = null;
+  app.render();
+});
+
 export async function openLockConfig(uuid) {
   const id = `puzzlekey-config-${String(uuid).replace(/[^a-zA-Z0-9]/g, '-')}`;
   const existing = foundry.applications.instances?.get?.(id);
