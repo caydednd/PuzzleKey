@@ -329,7 +329,7 @@ Diese Felder gibt es bei **jeder** Rätselart:
 | **Rätselart** (*Puzzle type*) | Wechselt zwischen den vier Arten. Die Einstellungen der anderen Arten bleiben dabei erhalten. |
 | **Überschrift** (*Heading*) | Die Überschrift im Rätselfenster. Leer gelassen nimmt PuzzleKey den Namen des Dokuments. |
 | **Beschreibung für die Spieler** (*Description for the players*) | Stimmungstext, der im Rätselfenster über dem Rätsel steht. Darf leer bleiben. |
-| **Versuche** (*Attempts*) | `0` bedeutet unbegrenzt. Bei einer anderen Zahl sehen die Spieler, wie viele Versuche ihnen bleiben. Sind sie aufgebraucht, läuft das Fehlschlag-Makro. |
+| **Versuche** (*Attempts*) | `0` bedeutet unbegrenzt. Bei einer anderen Zahl sehen die Spieler, wie viele Versuche ihnen bleiben. Sind sie aufgebraucht, nimmt das Rätsel keine Antworten mehr an, bis du im Konfigurationsfenster auf **Versuche freigeben** klickst. Dabei läuft auch das Fehlschlag-Makro. |
 | **Freigeben als** (*Release as*) | `Observer` (Beobachter, darf lesen) oder `Owner` (Besitzer, darf auch ändern). **Achtung:** Das greift nur, wenn vorher *niemand* Rechte hatte. Hatte jemand Rechte, bekommt er nach dem Lösen genau diese zurück. |
 | **Makro bei Erfolg** (*Macro on success*) | Name oder ID eines Makros, das beim Lösen läuft. |
 | **Makro bei Fehlschlag** (*Macro on failure*) | Name oder ID eines Makros, das läuft, wenn die Versuche aufgebraucht sind. |
@@ -425,17 +425,21 @@ Foundry-Datenverzeichnis und ohne führenden Schrägstrich, also
 `icons/svg/book.svg`, nicht `/icons/svg/book.svg`. Prüfe sie mit **Vorschau**.
 
 **Die Spieler haben alle Versuche verbraucht – was nun?**
-Das Rätselfenster meldet, dass die Versuche aufgebraucht sind, und ein
-Fehlschlag-Makro läuft. Der Zähler wird dabei automatisch wieder auf null
-gesetzt – schickst du das Rätsel erneut, hat die Gruppe also wieder die volle
-Zahl an Versuchen. Willst du den Inhalt einfach öffnen, nimm **Freigeben**
-(*Release*).
+Dann ist das Rätsel zu: Das Rätselfenster meldet, dass die Versuche
+aufgebraucht sind, und nimmt keine Antworten mehr an – auch nicht, wenn die
+Gruppe es erneut öffnet. Nur du kannst es wieder öffnen. Im
+Konfigurationsfenster steht dafür der Knopf **Versuche freigeben** (*Give
+attempts back*); danach hat die Gruppe wieder die volle Zahl an Versuchen.
+Willst du den Inhalt stattdessen einfach herausgeben, nimm **Freigeben**
+(*Release*). Wie viele Versuche schon verbraucht sind, steht oben im
+Konfigurationsfenster.
 
 **Kann ich ein gesperrtes Rätsel noch ändern?**
 Nein, im gesperrten Zustand gibt es kein **Speichern** – dort stehen nur
 *Vorschau*, *Entfernen*, *Freigeben* und *An alle schicken*. Zum Ändern erst
 **Freigeben** (*Release*), dann bearbeiten, speichern und wieder sperren. Beim
 Sperren wird der Versuchszähler ohnehin auf null gesetzt.
+Nur für den Zähler allein reicht **Versuche freigeben**.
 
 **Kann ich dasselbe Rätsel mehrfach verwenden?**
 Ja. Nach dem Lösen bleibt die Konfiguration erhalten. Ein Klick auf **Sperren**

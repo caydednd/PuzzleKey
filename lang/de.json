@@ -1,6 +1,7 @@
 {
   "PUZZLEKEY": {
     "cfg": {
+      "attemptsUsed": "Versuche: {used} von {max}",
       "close": "Schließen",
       "digitsOnly": "Nur Ziffern",
       "digitsOnlyHint": "Zeigt den Spielern ein Ziffernfeld statt eines Textfelds.",
@@ -10,13 +11,14 @@
       "lock": "Sperren",
       "macroPlaceholder": "Name oder ID",
       "maxAttempts": "Versuche",
-      "maxAttemptsHint": "0 bedeutet unbegrenzt. Sind die Versuche aufgebraucht, läuft das Fehlschlag-Makro.",
+      "maxAttemptsHint": "0 bedeutet unbegrenzt. Sind die Versuche aufgebraucht, nimmt das Rätsel nichts mehr an, bis du es hier wieder freigibst. Dabei läuft auch das Fehlschlag-Makro.",
       "onFailure": "Makro bei Fehlschlag",
       "onSuccess": "Makro bei Erfolg",
       "preview": "Vorschau",
       "push": "An alle schicken",
       "remove": "Entfernen",
       "removeConfirm": "Das Rätsel wird von diesem Dokument entfernt und die alten Rechte werden zurückgegeben.",
+      "resetAttempts": "Versuche freigeben",
       "revealObserver": "Beobachter",
       "revealOwner": "Besitzer",
       "revealTo": "Freigabe als",
@@ -32,6 +34,7 @@
       "showKeyHint": "Zeigt den Spielern, wie A auf eine Zahl abgebildet wird. Ohne Haken müssen sie den Schlüssel im Spiel finden.",
       "slotLabels": "Beschriftung der Felder",
       "slotLabelsHint": "Optional, mit Komma getrennt. Leer lassen für eine schlichte Nummerierung.",
+      "stateBlocked": "Versuche aufgebraucht — das Rätsel nimmt nichts mehr an.",
       "stateLocked": "Gesperrt.",
       "stateNone": "Noch kein Rätsel gespeichert.",
       "stateOpen": "Gespeichert, aber offen.",
@@ -52,6 +55,8 @@
     },
     "dlg": {
       "attemptsLeft": "Verbleibende Versuche: {n}",
+      "blocked": "Die Versuche sind aufgebraucht.",
+      "blockedHint": "Das Rätsel nimmt keine Antworten mehr an, bis die Spielleitung es wieder freigibt.",
       "exhausted": "Die Versuche sind aufgebraucht.",
       "reset": "Zurücksetzen",
       "solved": "Gelöst. Der Inhalt ist freigegeben.",
@@ -74,7 +79,8 @@
       "hint": "Die Bilder in die Felder ziehen. Ein Bild zurück in die Ablage ziehen nimmt es wieder heraus."
     },
     "msg": {
-      "exhausted": "Die Versuche an \"{name}\" sind aufgebraucht.",
+      "attemptsReset": "Die Versuche sind wieder freigegeben.",
+      "exhausted": "Die Versuche an \"{name}\" sind aufgebraucht. Das Rätsel nimmt nichts mehr an, bis du es wieder freigibst.",
       "locked": "Gesperrt. Jetzt kannst du das Rätsel an die Gruppe schicken.",
       "macroFailed": "Das Makro \"{key}\" ist fehlgeschlagen. Einzelheiten stehen in der Konsole.",
       "macroMissing": "Makro \"{key}\" nicht gefunden.",

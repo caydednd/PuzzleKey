@@ -1,8 +1,8 @@
 import { MODULE_ID, SOCKET, t } from './util.js';
 import { PUZZLE_TYPES, getType } from './puzzles/index.js';
 import {
-  LOCKABLE, isLockable, isLocked, getLock, newLock,
-  engage, release, registerFailure, removeLock, allLocked,
+  LOCKABLE, isLockable, isLocked, isBlocked, getLock, newLock,
+  engage, release, registerFailure, resetAttempts, removeLock, allLocked,
 } from './locks.js';
 import { openPuzzle, PuzzleDialog } from './apps/puzzle-dialog.js';
 import { openLockConfig, LockConfig } from './apps/lock-config.js';
@@ -137,6 +137,8 @@ Hooks.once('ready', () => {
       openLockConfig,
       getLock,
       isLocked,
+      isBlocked,
+      resetAttempts,
       newLock,
       engage,
       release,

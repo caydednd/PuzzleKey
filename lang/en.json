@@ -1,6 +1,7 @@
 {
   "PUZZLEKEY": {
     "cfg": {
+      "attemptsUsed": "Attempts: {used} of {max}",
       "close": "Close",
       "digitsOnly": "Digits only",
       "digitsOnlyHint": "Shows players a numeric field instead of a text field.",
@@ -10,13 +11,14 @@
       "lock": "Lock",
       "macroPlaceholder": "Name or ID",
       "maxAttempts": "Attempts",
-      "maxAttemptsHint": "0 means unlimited. When the attempts run out, the failure macro runs.",
+      "maxAttemptsHint": "0 means unlimited. Once the attempts run out, the puzzle takes no more answers until you hand it back here. The failure macro runs as well.",
       "onFailure": "Macro on failure",
       "onSuccess": "Macro on success",
       "preview": "Preview",
       "push": "Send to everyone",
       "remove": "Remove",
       "removeConfirm": "The puzzle is removed from this document and the previous permissions are restored.",
+      "resetAttempts": "Give attempts back",
       "revealObserver": "Observer",
       "revealOwner": "Owner",
       "revealTo": "Release as",
@@ -32,6 +34,7 @@
       "showKeyHint": "Shows players how A maps to a number. Unticked, they have to find the key in play.",
       "slotLabels": "Slot labels",
       "slotLabelsHint": "Optional, comma separated. Leave empty for plain numbering.",
+      "stateBlocked": "Attempts used up — the puzzle takes no more answers.",
       "stateLocked": "Locked.",
       "stateNone": "No puzzle saved yet.",
       "stateOpen": "Saved, but open.",
@@ -52,6 +55,8 @@
     },
     "dlg": {
       "attemptsLeft": "Attempts left: {n}",
+      "blocked": "The attempts are used up.",
+      "blockedHint": "The puzzle takes no more answers until the GM hands it back.",
       "exhausted": "The attempts are used up.",
       "reset": "Reset",
       "solved": "Solved. The content is released.",
@@ -74,7 +79,8 @@
       "hint": "Drag the images into the slots. Dragging an image back to the tray takes it out again."
     },
     "msg": {
-      "exhausted": "The attempts on \"{name}\" are used up.",
+      "attemptsReset": "The attempts are available again.",
+      "exhausted": "The attempts on \"{name}\" are used up. The puzzle takes no more answers until you hand it back.",
       "locked": "Locked. You can now send the puzzle to the group.",
       "macroFailed": "The macro \"{key}\" failed. Details are in the console.",
       "macroMissing": "Macro \"{key}\" not found.",

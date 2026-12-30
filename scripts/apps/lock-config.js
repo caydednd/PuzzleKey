@@ -1,6 +1,6 @@
 import { MODULE_ID, SOCKET, esc, t } from '../util.js';
 import { PUZZLE_TYPES, getType } from '../puzzles/index.js';
-import { getLock, newLock, engage, release, removeLock, isLockable } from '../locks.js';
+import { getLock, newLock, engage, release, removeLock, resetAttempts, isLockable } from '../locks.js';
 
 const { ApplicationV2 } = foundry.applications.api;
 
@@ -19,6 +19,7 @@ export class LockConfig extends ApplicationV2 {
       lock: LockConfig.onLock,
       unlock: LockConfig.onUnlock,
       remove: LockConfig.onRemove,
+      resetAttempts: LockConfig.onResetAttempts,
       push: LockConfig.onPush,
       test: LockConfig.onTest,
     },
@@ -73,13 +74,21 @@ export class LockConfig extends ApplicationV2 {
       `<option value="${esc(p.type)}" ${p.type === lock.type ? 'selected' : ''}>${esc(p.label())}</option>`).join('');
 
     const state = !stored ? t('cfg.stateNone', 'Noch kein Rätsel gespeichert.')
+      : stored.blocked ? t('cfg.stateBlocked', 'Versuche aufgebraucht — das Rätsel nimmt nichts mehr an.')
       : stored.locked ? t('cfg.stateLocked', 'Gesperrt.')
       : stored.solved ? t('cfg.stateSolved', 'Gelöst und freigegeben.')
       : t('cfg.stateOpen', 'Gespeichert, aber offen.');
 
+    const counter = stored && Number(stored.maxAttempts ?? 0) > 0
+      ? `<p class="pk-state"><i class="fa-solid fa-hourglass-half"></i> ${t('cfg.attemptsUsed', 'Versuche: {used} von {max}', {
+          used: Number(stored.attempts ?? 0), max: Number(stored.maxAttempts ?? 0),
+        })}</p>`
+      : '';
+
     return `
       <form class="pk-config">
         <p class="pk-state"><i class="fa-solid fa-circle-info"></i> ${esc(document.name ?? document.documentName)} — ${esc(state)}</p>
+        ${counter}
 
         <div class="form-group">
           <label>${t('cfg.type', 'Rätselart')}</label>
@@ -111,7 +120,7 @@ export class LockConfig extends ApplicationV2 {
           <div class="form-fields">
             <input type="number" name="maxAttempts" min="0" step="1" value="${Number(lock.maxAttempts ?? 0)}">
           </div>
-          <p class="hint">${t('cfg.maxAttemptsHint', '0 bedeutet unbegrenzt. Sind die Versuche aufgebraucht, läuft das Fehlschlag-Makro.')}</p>
+          <p class="hint">${t('cfg.maxAttemptsHint', '0 bedeutet unbegrenzt. Sind die Versuche aufgebraucht, nimmt das Rätsel nichts mehr an, bis du es hier wieder freigibst. Dabei läuft auch das Fehlschlag-Makro.')}</p>
         </div>
 
         <div class="form-group">
@@ -142,6 +151,9 @@ export class LockConfig extends ApplicationV2 {
         <footer class="pk-footer">
           <button type="button" data-action="test"><i class="fa-solid fa-eye"></i> ${t('cfg.test', 'Ansehen')}</button>
           <button type="button" data-action="remove" ${stored ? '' : 'disabled'}><i class="fa-solid fa-trash"></i> ${t('cfg.remove', 'Entfernen')}</button>
+          ${stored && (stored.blocked === true || Number(stored.attempts ?? 0) > 0)
+            ? `<button type="button" data-action="resetAttempts"><i class="fa-solid fa-rotate-left"></i> ${t('cfg.resetAttempts', 'Versuche freigeben')}</button>`
+            : ''}
           ${stored?.locked
             ? `<button type="button" data-action="unlock"><i class="fa-solid fa-lock-open"></i> ${t('cfg.unlock', 'Freigeben')}</button>
                <button type="button" data-action="push" class="pk-primary"><i class="fa-solid fa-paper-plane"></i> ${t('cfg.push', 'An alle schicken')}</button>`
@@ -194,7 +206,7 @@ export class LockConfig extends ApplicationV2 {
       await engage(this.document, draft);
     } else {
       await this.document.update({
-        [`flags.${MODULE_ID}.lock`]: { ...draft, locked: false, solved: false, attempts: 0 },
+        [`flags.${MODULE_ID}.lock`]: { ...draft, locked: false, solved: false, attempts: 0, blocked: false },
       });
     }
     this.draft = foundry.utils.deepClone(getLock(this.document));
@@ -218,6 +230,14 @@ export class LockConfig extends ApplicationV2 {
     await release(this.document, { solvedBy: null });
     this.draft = foundry.utils.deepClone(getLock(this.document));
     await this.render();
+  }
+
+  /** Give the players their attempts back after they were used up. */
+  static async onResetAttempts() {
+    await resetAttempts(this.document);
+    this.draft = foundry.utils.deepClone(getLock(this.document));
+    await this.render();
+    ui.notifications.info(t('msg.attemptsReset', 'Die Versuche sind wieder freigegeben.'));
   }
 
   static async onRemove() {

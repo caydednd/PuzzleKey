@@ -55,6 +55,15 @@ export class PuzzleDialog extends ApplicationV2 {
       ? `<p class="pk-message ${this.message.type}">${esc(this.message.text)}</p>`
       : '';
 
+    if (lock.blocked === true) {
+      return `
+        <section class="pk-body">
+          <h2 class="pk-heading"><i class="fa-solid fa-ban"></i> ${esc(heading)}</h2>
+          <p class="pk-message bad">${t('dlg.blocked', 'Die Versuche sind aufgebraucht.')}</p>
+          <p class="pk-flavour">${t('dlg.blockedHint', 'Das Rätsel nimmt keine Antworten mehr an, bis die Spielleitung es wieder freigibt.')}</p>
+        </section>`;
+    }
+
     if (this.done) {
       return `
         <section class="pk-body">
@@ -109,6 +118,12 @@ export class PuzzleDialog extends ApplicationV2 {
     const lock = getLock(this.document);
     if (!root || !lock) return;
 
+    if (lock.blocked === true) {
+      this.message = { type: 'bad', text: t('dlg.blocked', 'Die Versuche sind aufgebraucht.') };
+      await this.render();
+      return;
+    }
+
     const puzzle = getType(lock.type);
 
     if (puzzle.check(lock.config ?? {}, root)) {
@@ -153,6 +168,19 @@ export async function openPuzzle(uuid) {
   const app = new PuzzleDialog({ uuid });
   await app.render(true);
   return app;
+}
+
+/**
+ * A player's window has to follow the document: the GM's client is the one
+ * that writes the last failure, so without this the window would go on taking
+ * answers there, and would stay shut after the GM handed the puzzle back.
+ */
+for (const name of ['JournalEntry', 'Actor', 'Item', 'Scene', 'Token']) {
+  Hooks.on(`update${name}`, (document) => {
+    const id = `puzzlekey-dialog-${String(document?.uuid).replace(/[^a-zA-Z0-9]/g, '-')}`;
+    const app = foundry.applications.instances?.get?.(id);
+    if (app?.rendered) app.render();
+  });
 }
 
 export { MODULE_ID };

@@ -33,6 +33,12 @@ export function isLocked(document) {
   return !!lock && lock.locked === true;
 }
 
+/** True once the attempts are used up and the GM has not handed it back. */
+export function isBlocked(document) {
+  const lock = getLock(document);
+  return !!lock && lock.blocked === true;
+}
+
 export function newLock(type) {
   const puzzle = getType(type);
   return {
@@ -42,6 +48,7 @@ export function newLock(type) {
     title: '',
     flavour: '',
     attempts: 0,
+    blocked: false,
     maxAttempts: 0,
     relockOnFail: false,
     onSuccessMacro: '',
@@ -71,7 +78,7 @@ function notifyChange(document) {
  */
 export async function engage(document, lock) {
   const how = LOCKABLE[document.documentName];
-  const patch = { [`flags.${MODULE_ID}.lock`]: { ...lock, locked: true, solved: false, attempts: 0 } };
+  const patch = { [`flags.${MODULE_ID}.lock`]: { ...lock, locked: true, solved: false, attempts: 0, blocked: false } };
 
   if (how === 'ownership') {
     const previous = foundry.utils.deepClone(document.ownership ?? {});
@@ -96,7 +103,7 @@ export async function release(document, { solvedBy = null } = {}) {
   if (!lock) return;
   const how = LOCKABLE[document.documentName];
   const patch = {
-    [`flags.${MODULE_ID}.lock`]: { ...lock, locked: false, solved: true, attempts: 0 },
+    [`flags.${MODULE_ID}.lock`]: { ...lock, locked: false, solved: true, attempts: 0, blocked: false },
   };
 
   if (how === 'ownership') {
@@ -134,24 +141,41 @@ export async function release(document, { solvedBy = null } = {}) {
 /** Record a wrong answer and say whether the lock bit back. */
 export async function registerFailure(document, { by = null } = {}) {
   const lock = getLock(document);
-  if (!lock) return { exhausted: false, attempts: 0, max: 0 };
+  if (!lock) return { exhausted: false, attempts: 0, max: 0, blocked: false };
+
+  const max = Number(lock.maxAttempts ?? 0);
+
+  // Once the attempts are used up the puzzle stays shut until the GM hands it
+  // back, so a late answer neither counts nor starts the count over.
+  if (lock.blocked === true) {
+    return { exhausted: true, attempts: Number(lock.attempts ?? 0), max, blocked: true };
+  }
 
   const attempts = Number(lock.attempts ?? 0) + 1;
-  const max = Number(lock.maxAttempts ?? 0);
   const exhausted = max > 0 && attempts >= max;
 
   await document.update({
-    [`flags.${MODULE_ID}.lock`]: { ...lock, attempts: exhausted ? 0 : attempts },
+    [`flags.${MODULE_ID}.lock`]: { ...lock, attempts, blocked: exhausted },
   });
   notifyChange(document);
 
   if (exhausted) {
     await runMacro(lock.onFailureMacro, { document, lock, solvedBy: by });
     const name = document.name ?? document.documentName;
-    ui.notifications.warn(t('msg.exhausted', 'Die Versuche an "{name}" sind aufgebraucht.', { name }));
+    ui.notifications.warn(t('msg.exhausted', 'Die Versuche an "{name}" sind aufgebraucht. Das Rätsel nimmt nichts mehr an, bis du es wieder freigibst.', { name }));
   }
 
-  return { exhausted, attempts: exhausted ? 0 : attempts, max };
+  return { exhausted, attempts, max, blocked: exhausted };
+}
+
+/** Hand the puzzle back after the attempts were used up. */
+export async function resetAttempts(document) {
+  const lock = getLock(document);
+  if (!lock) return;
+  await document.update({
+    [`flags.${MODULE_ID}.lock`]: { ...lock, attempts: 0, blocked: false },
+  });
+  notifyChange(document);
 }
 
 /** Run a macro by id or name, if the GM named one. */
