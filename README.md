@@ -13,6 +13,11 @@ wird der Inhalt freigegeben.
 | **Kryptex** | Zahlen zurück in das Lösungswort übersetzen (A = 1, mit einstellbarer Verschiebung). |
 | **Bilderrätsel** | Bilder per Drag & Drop in die richtigen Felder ziehen. |
 
+## Tutorial
+
+Eine ausführliche, bebilderte Anleitung für Einsteiger steht in
+[docs/TUTORIAL.md](docs/TUTORIAL.md).
+
 ## Installation
 
 In Foundry unter **Konfiguration → Add-on-Module → Modul installieren** diese

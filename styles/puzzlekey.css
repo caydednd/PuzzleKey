@@ -250,3 +250,11 @@
 .application.puzzlekey .window-content {
   overflow-y: auto;
 }
+
+/* Foundry leaves a bare textarea at its tiny default size, which makes the
+   description field look broken next to the full-width inputs above it. */
+.puzzlekey .pk-config textarea {
+  width: 100%;
+  min-height: 4.5em;
+  resize: vertical;
+}
