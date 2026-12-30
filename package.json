@@ -1,0 +1,12 @@
+{
+  "name": "puzzle-locks",
+  "version": "0.1.0",
+  "description": "Puzzle locks for Foundry VTT 14",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {}
+}

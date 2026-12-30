@@ -1,0 +1,12 @@
+{
+  "name": "Puzzle Locks",
+  "version": "0.1.0",
+  "title": "Puzzle Locks",
+  "description": "A module to create puzzle locks that can lock down tokens, journals, items, and actors until a puzzle is solved.",
+  "author": "Your Name",
+  "esmodules": [],
+  "dependencies": [],
+  "esmodulesInstalled": [],
+  "flags": {},
+  "esmodules": []
+}
