@@ -266,22 +266,34 @@ Reihenfolge aus einem Hinweis im Spiel hervorgeht.
 
 ### 7.3 Kryptex (*Cryptex*)
 
-Die Spieler sehen Zahlen und müssen sie zurück in ein Wort übersetzen.
+Die Spieler drehen Messingwalzen, bis das Lösungswort zwischen den beiden
+Pfeilen steht – wie bei einem Zahlenschloss am Fahrrad, nur mit Buchstaben.
 
 ![Konfiguration des Kryptex](images/12-kryptex-konfiguration.png)
 
 | Feld | Bedeutung |
 | --- | --- |
-| **Lösungswort** (*Solution word*) | Das Wort, z. B. `ROSE`. Umlaute werden zu AE, OE, UE, ß wird zu SS. Nur Buchstaben zählen. |
-| **Verschiebung** (*Shift*) | Bei `0` ist A = 1, B = 2 … Bei `1` ist A = 2, B = 3 … Damit lässt sich das Rätsel schwerer machen. |
-| **Schlüssel anzeigen** (*Include the key*) | Angehakt: Den Spielern wird verraten, wofür A steht. Nicht angehakt: Sie müssen den Schlüssel im Spiel finden. |
-| **Vorschau** (*Preview*) | Zeigt dir sofort die Zahlenfolge, die herauskommt – hier `18 - 15 - 19 - 5` für ROSE. |
+| **Lösungswort** (*Solution word*) | Das Wort, z. B. `ROSE`. Umlaute werden zu AE, OE, UE, ß wird zu SS. Für jedes Zeichen entsteht eine Walze. |
+| **Zeichen auf den Walzen** (*Characters on the drums*) | **Buchstaben** (A–Z), **Ziffern** (0–9) oder **beides**. Zeichen, die nicht auf den Walzen stehen, fallen aus dem Lösungswort heraus – ein `É` zum Beispiel. |
+| **Vorschau** (*Preview*) | Zeigt dir, was die Walzen am Ende wirklich ergeben müssen, und wie viele es werden. |
 
-In der Spieleransicht stehen die Zahlen oben, darunter das Eingabefeld:
+Mehr als zwölf Walzen nimmt das Rätsel nicht an; sonst passt es nicht mehr ins
+Fenster. Vier bis acht sind eine gute Länge.
+
+In der Spieleransicht steht eine Walze je Buchstabe. Ein Klick auf die Pfeile
+über und unter einer Walze dreht sie weiter; wer lieber das Mausrad nimmt,
+dreht damit direkt an der Walze, und mit den Pfeiltasten geht es ebenfalls,
+sobald eine Walze angeklickt ist. Gezählt wird nur die mittlere Zeile zwischen
+den beiden Pfeilen.
 
 ![Kryptex in der Spieleransicht](images/13-kryptex-spieleransicht.png)
 
-Gut für: Chiffren, Zahlenreihen auf alten Inschriften, Botschaften in Briefen.
+Keine Walze startet auf ihrem eigenen Buchstaben – geschenkt bekommt die Gruppe
+also nichts. Erst **Versuchen** (*Try*) prüft das Wort; **Zurücksetzen**
+(*Reset*) verstellt die Walzen neu.
+
+Gut für: alte Schlösser auf Truhen und Türen, Namen aus einer Inschrift,
+Passwörter aus einem Handout.
 
 ### 7.4 Bilderrätsel (*Image puzzle*)
 

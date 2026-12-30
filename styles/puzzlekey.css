@@ -258,3 +258,135 @@
   min-height: 4.5em;
   resize: vertical;
 }
+
+/* --- Kryptex: brass drums the players turn ---
+   Everything stays under .puzzlekey, so none of it reaches the rest of
+   Foundry. Colours sit on the block itself rather than in :root for the
+   same reason. */
+
+.puzzlekey .pk-cryptex {
+  --pk-brass-light: #f3d78a;
+  --pk-brass-mid: #c59b43;
+  --pk-brass-dark: #6b4e16;
+  --pk-brass-deep: #2c1f07;
+  --pk-gold-glow: rgba(243, 215, 138, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.puzzlekey .pk-cryptex-hint {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.85;
+  text-align: center;
+}
+
+.puzzlekey .pk-cryptex-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  max-width: 100%;
+  padding: 0.4rem;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #1a1409 0%, #0e0e11 100%);
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.8);
+}
+
+/* The two end caps carry the pointers that mark the reading line. */
+.puzzlekey .pk-cryptex-cap {
+  flex: 0 0 auto;
+  padding: 0 0.15rem;
+  color: var(--pk-brass-light);
+  font-size: 1.1rem;
+  text-shadow: 0 0 6px var(--pk-gold-glow);
+}
+
+.puzzlekey .pk-cryptex-dials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem;
+}
+
+.puzzlekey .pk-cryptex-dial {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.puzzlekey .pk-cryptex-step {
+  width: 1.6rem;
+  height: 1.1rem;
+  padding: 0;
+  line-height: 1;
+  border: none;
+  background: none;
+  color: var(--pk-brass-mid);
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.puzzlekey .pk-cryptex-step:hover {
+  color: var(--pk-brass-light);
+  opacity: 1;
+  text-shadow: 0 0 6px var(--pk-gold-glow);
+}
+
+.puzzlekey .pk-cryptex-drum {
+  position: relative;
+  width: 2.5rem;
+  border-radius: 3px;
+  overflow: hidden;
+  cursor: ns-resize;
+  outline: none;
+  /* The lighter middle band is what makes a flat strip read as a drum. */
+  background: linear-gradient(180deg,
+    #1e1606 0%, #594114 14%, #a37c2d 32%, #f2d586 50%,
+    #a37c2d 68%, #594114 86%, #1e1606 100%);
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.6);
+}
+
+/* The reading line: the middle cell is the one that counts, and it has to
+   be obvious which that is even where the pointer icons do not load. */
+.puzzlekey .pk-cryptex-drum::after {
+  content: '';
+  position: absolute;
+  inset: 2.8rem 0 2.8rem 0;
+  pointer-events: none;
+  border-top: 1px solid rgba(44, 31, 7, 0.55);
+  border-bottom: 1px solid rgba(44, 31, 7, 0.55);
+}
+
+.puzzlekey .pk-cryptex-drum:focus-visible {
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.6), 0 0 0 2px var(--pk-brass-light);
+}
+
+.puzzlekey .pk-cryptex-cell {
+  display: block;
+  height: 1.4rem;
+  line-height: 1.4rem;
+  text-align: center;
+  font-weight: 700;
+  color: var(--pk-brass-deep);
+}
+
+/* Rows away from the middle are smaller and dimmer, so the strip looks
+   like it curves away from the player. */
+.puzzlekey .pk-cryptex-cell.far {
+  font-size: 0.65rem;
+  opacity: 0.45;
+}
+
+.puzzlekey .pk-cryptex-cell.near {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.puzzlekey .pk-cryptex-cell.center {
+  font-size: 1.05rem;
+  opacity: 1;
+}

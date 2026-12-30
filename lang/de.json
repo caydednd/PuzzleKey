@@ -2,7 +2,13 @@
   "PUZZLEKEY": {
     "cfg": {
       "attemptsUsed": "Versuche: {used} von {max}",
+      "charset": "Zeichensatz",
+      "charsetAlnum": "Buchstaben und Zahlen",
+      "charsetAlpha": "Buchstaben (A–Z)",
+      "charsetHint": "Was auf den Walzen steht. Zeichen, die hier fehlen, fallen aus dem Lösungswort heraus.",
+      "charsetNum": "Zahlen (0–9)",
       "close": "Schließen",
+      "cryptexPreviewHint": "{n} Walzen.",
       "digitsOnly": "Nur Ziffern",
       "digitsOnlyHint": "Zeigt den Spielern ein Ziffernfeld statt eines Textfelds.",
       "flavour": "Beschreibung für die Spieler",
@@ -27,11 +33,7 @@
       "secret": "Lösung (PIN)",
       "secretHint": "Die Zeichenfolge, die eingegeben werden muss.",
       "secretWord": "Lösungswort",
-      "secretWordHint": "Umlaute werden zu AE, OE, UE, ß zu SS. Nur Buchstaben zählen.",
-      "shift": "Verschiebung",
-      "shiftHint": "Bei 0 ist A = 1, bei 1 ist A = 2 und so weiter.",
-      "showKey": "Schlüssel mitliefern",
-      "showKeyHint": "Zeigt den Spielern, wie A auf eine Zahl abgebildet wird. Ohne Haken müssen sie den Schlüssel im Spiel finden.",
+      "secretWordHint": "Umlaute werden zu AE, OE, UE, ß zu SS. Jedes Zeichen bekommt eine Walze.",
       "slotLabels": "Beschriftung der Felder",
       "slotLabelsHint": "Optional, mit Komma getrennt. Leer lassen für eine schlichte Nummerierung.",
       "stateBlocked": "Versuche aufgebraucht — das Rätsel nimmt nichts mehr an.",
@@ -48,10 +50,11 @@
       "type": "Rätselart",
       "unlock": "Freigeben"
     },
-    "crypttex": {
-      "key": "Schlüssel: A = {n}",
-      "noKey": "Der Schlüssel steht nicht auf dem Kryptex.",
-      "placeholder": "Lösungswort eingeben"
+    "cryptex": {
+      "dial": "Walze {n}",
+      "down": "Walze {n} nach unten",
+      "hint": "Dreht die Walzen, bis das Lösungswort zwischen den Pfeilen steht.",
+      "up": "Walze {n} nach oben"
     },
     "dlg": {
       "attemptsLeft": "Verbleibende Versuche: {n}",
@@ -66,14 +69,15 @@
     "err": {
       "gone": "Dieses Dokument gibt es nicht mehr.",
       "imagesCount": "Mindestens zwei Bilder angeben.",
-      "noLetters": "Das Lösungswort braucht mindestens einen Buchstaben.",
+      "noCryptexChars": "Das Lösungswort braucht mindestens ein Zeichen aus dem gewählten Zeichensatz.",
       "noLock": "An diesem Dokument hängt kein Rätsel.",
       "noSecret": "Bitte eine Lösung eintragen.",
       "notLockable": "Diesen Dokumenttyp kann PuzzleKey nicht sperren.",
       "switchLabels": "Mindestens zwei Schalter angeben.",
       "switchOrderDup": "In der Reihenfolge steht ein Schalter doppelt.",
       "switchOrderEmpty": "Bitte die richtige Reihenfolge angeben.",
-      "switchOrderRange": "Die Reihenfolge nennt Schalter {n}, den es nicht gibt."
+      "switchOrderRange": "Die Reihenfolge nennt Schalter {n}, den es nicht gibt.",
+      "tooManyDials": "Mehr als 12 Walzen passen nicht ins Fenster."
     },
     "image": {
       "hint": "Die Bilder in die Felder ziehen. Ein Bild zurück in die Ablage ziehen nimmt es wieder heraus."
@@ -101,7 +105,7 @@
       "hint": "Die Schalter in der richtigen Reihenfolge betätigen. Noch einmal klicken nimmt einen Schalter zurück."
     },
     "type": {
-      "crypttex": "Kryptex",
+      "cryptex": "Kryptex",
       "image": "Bilderrätsel",
       "pin": "PIN-Schloss",
       "switch": "Schalter-Rätsel"

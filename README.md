@@ -10,7 +10,7 @@ wird der Inhalt freigegeben.
 | --- | --- |
 | **PIN-Schloss** | Eine Zeichenfolge eingeben. |
 | **Schalter-Rätsel** | Benannte Schalter in der richtigen Reihenfolge betätigen. |
-| **Kryptex** | Zahlen zurück in das Lösungswort übersetzen (A = 1, mit einstellbarer Verschiebung). |
+| **Kryptex** | Messingwalzen drehen, bis das Lösungswort zwischen den Pfeilen steht. |
 | **Bilderrätsel** | Bilder per Drag & Drop in die richtigen Felder ziehen. |
 
 ## Tutorial

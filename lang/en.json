@@ -2,7 +2,13 @@
   "PUZZLEKEY": {
     "cfg": {
       "attemptsUsed": "Attempts: {used} of {max}",
+      "charset": "Character set",
+      "charsetAlnum": "Letters and numbers",
+      "charsetAlpha": "Letters (A–Z)",
+      "charsetHint": "What the drums carry. Characters missing from it drop out of the solution word.",
+      "charsetNum": "Numbers (0–9)",
       "close": "Close",
+      "cryptexPreviewHint": "{n} drums.",
       "digitsOnly": "Digits only",
       "digitsOnlyHint": "Shows players a numeric field instead of a text field.",
       "flavour": "Description for the players",
@@ -27,11 +33,7 @@
       "secret": "Solution (PIN)",
       "secretHint": "The string that has to be entered.",
       "secretWord": "Solution word",
-      "secretWordHint": "Umlauts become AE, OE, UE, and ß becomes SS. Only letters count.",
-      "shift": "Shift",
-      "shiftHint": "At 0, A = 1; at 1, A = 2, and so on.",
-      "showKey": "Include the key",
-      "showKeyHint": "Shows players how A maps to a number. Unticked, they have to find the key in play.",
+      "secretWordHint": "Umlauts become AE, OE, UE, and ß becomes SS. Every character gets a drum.",
       "slotLabels": "Slot labels",
       "slotLabelsHint": "Optional, comma separated. Leave empty for plain numbering.",
       "stateBlocked": "Attempts used up — the puzzle takes no more answers.",
@@ -48,10 +50,11 @@
       "type": "Puzzle type",
       "unlock": "Release"
     },
-    "crypttex": {
-      "key": "Key: A = {n}",
-      "noKey": "The key is not written on the cryptex.",
-      "placeholder": "Enter the solution word"
+    "cryptex": {
+      "dial": "Drum {n}",
+      "down": "Turn drum {n} down",
+      "hint": "Turn the drums until the solution word stands between the pointers.",
+      "up": "Turn drum {n} up"
     },
     "dlg": {
       "attemptsLeft": "Attempts left: {n}",
@@ -66,14 +69,15 @@
     "err": {
       "gone": "This document no longer exists.",
       "imagesCount": "Give at least two images.",
-      "noLetters": "The solution word needs at least one letter.",
+      "noCryptexChars": "The solution word needs at least one character from the chosen set.",
       "noLock": "There is no puzzle on this document.",
       "noSecret": "Please enter a solution.",
       "notLockable": "PuzzleKey cannot lock this kind of document.",
       "switchLabels": "Give at least two switches.",
       "switchOrderDup": "The order lists a switch twice.",
       "switchOrderEmpty": "Please give the correct order.",
-      "switchOrderRange": "The order names switch {n}, which does not exist."
+      "switchOrderRange": "The order names switch {n}, which does not exist.",
+      "tooManyDials": "More than 12 drums do not fit the window."
     },
     "image": {
       "hint": "Drag the images into the slots. Dragging an image back to the tray takes it out again."
@@ -101,7 +105,7 @@
       "hint": "Flip the switches in the correct order. Clicking again takes a switch back."
     },
     "type": {
-      "crypttex": "Cryptex",
+      "cryptex": "Cryptex",
       "image": "Image puzzle",
       "pin": "PIN lock",
       "switch": "Switch puzzle"
