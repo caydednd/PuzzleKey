@@ -1,113 +1,74 @@
-# Puzzle Locks (PuzzleKey)
+# PuzzleKey
 
-A Foundry VTT v14 module that adds puzzle-based locking mechanisms to tokens, journal entries, items, and actors. Create engaging puzzles that players must solve to unlock content.
+Ein Modul für **Foundry VTT 13/14**, das Journale, Akteure, Gegenstände, Szenen und Token
+hinter einem Rätsel sperrt. Der SL stellt das Rätsel, die Gruppe löst es, und erst dann
+wird der Inhalt freigegeben.
 
-## Features
+## Rätselarten
 
-Four different puzzle types:
-
-- **🔐 PIN Lock** - Enter a numeric code to unlock
-- **🔀 Switch Lock** - Activate switches in the correct order
-- **🔤 Crypttex Lock** - Decode letters to numbers to form a secret word
-- **🖼️ Image Lock** - Drag and drop objects into correct slots
+| Art | Was die Spieler tun |
+| --- | --- |
+| **PIN-Schloss** | Eine Zeichenfolge eingeben. |
+| **Schalter-Rätsel** | Benannte Schalter in der richtigen Reihenfolge betätigen. |
+| **Kryptex** | Zahlen zurück in das Lösungswort übersetzen (A = 1, mit einstellbarer Verschiebung). |
+| **Bilderrätsel** | Bilder per Drag & Drop in die richtigen Felder ziehen. |
 
 ## Installation
 
-### Via Manifest URL (Recommended)
-1. Open Foundry VTT Configuration
-2. Go to **Add-on Modules** → **Install Module**
-3. Paste the manifest URL:
-   ```
-   https://github.com/caydednd/PuzzleKey/releases/latest/download/module.json
-   ```
-4. Click **Install**
+In Foundry unter **Konfiguration → Add-on-Module → Modul installieren** diese
+Manifest-URL eintragen:
 
-### Manual Installation
-1. Download the latest release from [GitHub Releases](https://github.com/caydednd/PuzzleKey/releases)
-2. Extract to your `Data/modules/puzzle-locks` folder
-3. Restart Foundry VTT
-4. Enable the module in **Game Settings** → **Manage Modules**
-
-## Usage
-
-1. Open any Token, Journal Entry, Item, or Actor sheet
-2. Click the **Puzzle Lock** button (added by this module)
-3. Select a puzzle type and configure it
-4. Save - the document is now locked
-5. Players must solve the puzzle to modify the document
-
-## Puzzle Types
-
-### PIN Lock
-Simple numeric code entry. Configure the secret PIN and maximum attempts.
-
-### Switch Lock
-Players must toggle switches in a specific order. Define the correct sequence.
-
-### Crypttex Lock
-A letter-to-number substitution cipher. Each letter represents a unique digit (0-9). Players must deduce the mapping to form the secret word.
-
-### Image Lock
-Drag-and-drop puzzle where players place objects into designated slots in the correct arrangement.
-
-## Configuration
-
-Each puzzle type supports:
-- Custom lock text/description
-- Maximum attempts before reset
-- Success/failure macros (Foundry macros to execute on solve/fail)
-- Locked fields (which document fields are protected)
-
-## Compatibility
-
-- **Foundry VTT**: v14+
-- **Systems**: System-agnostic (works with D&D 5e, Pathfinder 2e, etc.)
-- **Languages**: English, German
-
-## Development
-
-### Project Structure
-```
-puzzle-locks/
-├── index.js              # Main entry point
-├── module.json           # Foundry module manifest
-├── package.json          # NPM package info
-├── styles.css            # Module styles
-├── lang/
-│   └── de.json          # German translations
-├── src/
-│   └── puzzles/
-│       ├── index.js     # Puzzle registry & hooks
-│       ├── pin.js       # PIN puzzle logic
-│       ├── switch.js    # Switch puzzle logic
-│       ├── crypttex.js  # Crypttex puzzle logic
-│       └── image.js     # Image puzzle logic
-└── templates/
-    ├── puzzle-pin.html       # PIN puzzle template
-    ├── puzzle-switch.html    # Switch puzzle template
-    ├── puzzle-crypttex.html  # Crypttex puzzle template
-    └── puzzle-image.html     # Image puzzle template
-```
-
-## License
-
-MIT License - see [LICENSE](LICENSE) for details.
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a Pull Request
-
-## Support
-
-- **Issues**: [GitHub Issues](https://github.com/caydednd/PuzzleKey/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/caydednd/PuzzleKey/discussions)
-
----
-
-**Manifest URL for Foundry VTT:**
 ```
 https://github.com/caydednd/PuzzleKey/releases/latest/download/module.json
 ```
+
+Danach das Modul in der Welt unter **Spieleinstellungen → Module verwalten** aktivieren.
+
+## Benutzung
+
+1. Im Verzeichnis (Journal, Akteure, Gegenstände, Szenen) mit der **rechten Maustaste**
+   auf einen Eintrag klicken und **PuzzleKey** wählen.
+2. Rätselart wählen, die Lösung eintragen, optional eine Beschreibung, eine
+   Versuchsgrenze und Makros für Erfolg bzw. Fehlschlag.
+3. **Sperren** nimmt dem Eintrag die Rechte weg. **An alle schicken** öffnet das
+   Rätsel bei allen verbundenen Spielern.
+4. Gelöst wird der Eintrag automatisch wieder freigegeben – mit genau den Rechten,
+   die er vorher hatte.
+
+Ein gesperrter Eintrag trägt im Verzeichnis ein Schloss-Symbol. Ein Klick darauf
+öffnet als SL die Verwaltung, mit gedrückter **Umschalttaste** das Rätsel selbst.
+
+### Wie gesperrt wird
+
+Die Sperre läuft über Foundrys eigene Rechteverwaltung (bei Token über `hidden`),
+nicht über ein abgefangenes Fenster. Dadurch bleibt ein gesperrter Eintrag auch
+dann gesperrt, wenn ein Client das Modul abgeschaltet hat. Die vorherigen Rechte
+werden in den Flags des Dokuments gesichert und bei der Freigabe zurückgegeben.
+
+## API
+
+```js
+const api = game.modules.get('puzzlekey').api;
+
+await api.openLockConfig(journal.uuid);   // SL-Fenster
+await api.openPuzzle(journal.uuid);       // Rätsel-Fenster
+api.isLocked(journal);                    // true/false
+await api.release(journal);               // von Hand freigeben
+await api.removeLock(journal);            // Rätsel ganz entfernen
+api.allLocked();                          // alle gesperrten Dokumente
+```
+
+Ein Erfolgs- oder Fehlschlag-Makro bekommt den Umfang unter `puzzlekey`:
+
+```js
+const { document, lock, solvedBy } = scope.puzzlekey;
+```
+
+## Einstellungen
+
+* **Erfolg im Chat melden** – schreibt eine Chatnachricht, sobald ein Rätsel gelöst ist.
+* **Spieler dürfen erneut öffnen** – lässt Spieler ein gesperrtes Dokument noch einmal anklicken.
+
+## Lizenz
+
+MIT, siehe [LICENSE](LICENSE).

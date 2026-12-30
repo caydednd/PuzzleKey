@@ -1,0 +1,109 @@
+{
+  "PUZZLEKEY": {
+    "cfg": {
+      "close": "Close",
+      "digitsOnly": "Digits only",
+      "digitsOnlyHint": "Shows players a numeric field instead of a text field.",
+      "flavour": "Description for the players",
+      "images": "Images in the correct order",
+      "imagesHint": "One path per line, relative to the Foundry data directory. The order here is the solution.",
+      "lock": "Lock",
+      "macroPlaceholder": "Name or ID",
+      "maxAttempts": "Attempts",
+      "maxAttemptsHint": "0 means unlimited. When the attempts run out, the failure macro runs.",
+      "onFailure": "Macro on failure",
+      "onSuccess": "Macro on success",
+      "preview": "Preview",
+      "push": "Send to everyone",
+      "remove": "Remove",
+      "removeConfirm": "The puzzle is removed from this document and the previous permissions are restored.",
+      "revealObserver": "Observer",
+      "revealOwner": "Owner",
+      "revealTo": "Release as",
+      "revealToHint": "Only applies if nobody had permissions before. Otherwise the previous permissions are restored.",
+      "save": "Save",
+      "secret": "Solution (PIN)",
+      "secretHint": "The string that has to be entered.",
+      "secretWord": "Solution word",
+      "secretWordHint": "Umlauts become AE, OE, UE, and ß becomes SS. Only letters count.",
+      "shift": "Shift",
+      "shiftHint": "At 0, A = 1; at 1, A = 2, and so on.",
+      "showKey": "Include the key",
+      "showKeyHint": "Shows players how A maps to a number. Unticked, they have to find the key in play.",
+      "slotLabels": "Slot labels",
+      "slotLabelsHint": "Optional, comma separated. Leave empty for plain numbering.",
+      "stateLocked": "Locked.",
+      "stateNone": "No puzzle saved yet.",
+      "stateOpen": "Saved, but open.",
+      "stateSolved": "Solved and released.",
+      "switchLabels": "Switch labels",
+      "switchLabelsHint": "Comma separated, in the order they are shown.",
+      "switchOrder": "Correct order",
+      "switchOrderHint": "Position numbers, comma separated. 1 is the first switch at the top. Example: 3, 1, 4, 2",
+      "test": "Preview",
+      "title": "Heading",
+      "type": "Puzzle type",
+      "unlock": "Release"
+    },
+    "crypttex": {
+      "key": "Key: A = {n}",
+      "noKey": "The key is not written on the cryptex.",
+      "placeholder": "Enter the solution word"
+    },
+    "dlg": {
+      "attemptsLeft": "Attempts left: {n}",
+      "exhausted": "The attempts are used up.",
+      "reset": "Reset",
+      "solved": "Solved. The content is released.",
+      "try": "Try",
+      "wrong": "That was not right."
+    },
+    "err": {
+      "gone": "This document no longer exists.",
+      "imagesCount": "Give at least two images.",
+      "noLetters": "The solution word needs at least one letter.",
+      "noLock": "There is no puzzle on this document.",
+      "noSecret": "Please enter a solution.",
+      "notLockable": "PuzzleKey cannot lock this kind of document.",
+      "switchLabels": "Give at least two switches.",
+      "switchOrderDup": "The order lists a switch twice.",
+      "switchOrderEmpty": "Please give the correct order.",
+      "switchOrderRange": "The order names switch {n}, which does not exist."
+    },
+    "image": {
+      "hint": "Drag the images into the slots. Dragging an image back to the tray takes it out again."
+    },
+    "msg": {
+      "exhausted": "The attempts on \"{name}\" are used up.",
+      "locked": "Locked. You can now send the puzzle to the group.",
+      "macroFailed": "The macro \"{key}\" failed. Details are in the console.",
+      "macroMissing": "Macro \"{key}\" not found.",
+      "saved": "The puzzle is saved.",
+      "solved": "The puzzle on \"{name}\" is solved.",
+      "solvedBy": "{who} solved the puzzle on \"{name}\"."
+    },
+    "pin": {
+      "placeholder": "Enter the code"
+    },
+    "set": {
+      "announce": "Announce success in chat",
+      "announceHint": "Writes a message to chat as soon as a puzzle is solved.",
+      "retry": "Players may reopen",
+      "retryHint": "Lets players click a locked document in the directory again and reopen the puzzle."
+    },
+    "switch": {
+      "hint": "Flip the switches in the correct order. Clicking again takes a switch back."
+    },
+    "type": {
+      "crypttex": "Cryptex",
+      "image": "Image puzzle",
+      "pin": "PIN lock",
+      "switch": "Switch puzzle"
+    },
+    "ui": {
+      "editPuzzle": "Edit puzzle",
+      "openPuzzle": "Open puzzle",
+      "puzzleKey": "PuzzleKey"
+    }
+  }
+}

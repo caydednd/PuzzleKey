@@ -1,0 +1,246 @@
+/* PuzzleKey — kept deliberately plain so it sits inside any system's sheet styling. */
+
+.puzzlekey .pk-body,
+.puzzlekey .pk-config {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.6rem;
+}
+
+.puzzlekey .pk-heading {
+  margin: 0;
+  border: none;
+  font-size: 1.25rem;
+}
+
+.puzzlekey .pk-flavour {
+  margin: 0;
+  font-style: italic;
+  opacity: 0.85;
+}
+
+.puzzlekey .pk-state {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.puzzlekey .pk-error {
+  margin: 0;
+  color: var(--color-level-error, #a33);
+}
+
+.puzzlekey .pk-attempts {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.puzzlekey .pk-message {
+  margin: 0;
+  padding: 0.35rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.puzzlekey .pk-message.good {
+  background: rgba(60, 150, 70, 0.18);
+}
+
+.puzzlekey .pk-message.bad {
+  background: rgba(170, 50, 50, 0.18);
+}
+
+.puzzlekey .pk-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+  border: none;
+}
+
+.puzzlekey .pk-footer button {
+  flex: 0 1 auto;
+  width: auto;
+}
+
+.puzzlekey .pk-primary {
+  font-weight: 600;
+}
+
+.puzzlekey .pk-fieldset {
+  border: 1px solid var(--color-border-light-tertiary, #bbb);
+  border-radius: 4px;
+  padding: 0.5rem 0.6rem;
+}
+
+.puzzlekey .pk-fieldset legend {
+  padding: 0 0.3rem;
+  font-weight: 600;
+}
+
+/* --- PIN --- */
+
+.puzzlekey .pk-pin-input {
+  width: 100%;
+  text-align: center;
+  font-size: 1.4rem;
+  letter-spacing: 0.25em;
+}
+
+/* --- Switches --- */
+
+.puzzlekey .pk-switches {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.puzzlekey .pk-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--color-border-light-tertiary, #bbb);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+}
+
+.puzzlekey .pk-switch[aria-pressed="true"] {
+  background: rgba(60, 120, 180, 0.2);
+  border-color: rgba(60, 120, 180, 0.6);
+}
+
+.puzzlekey .pk-switch-pos {
+  min-width: 1.6rem;
+  text-align: center;
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+/* --- Crypttex --- */
+
+.puzzlekey .pk-crypt-nums {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.4rem;
+}
+
+.puzzlekey .pk-crypt-num {
+  min-width: 2.2rem;
+  padding: 0.3rem 0.4rem;
+  border: 1px solid var(--color-border-light-tertiary, #bbb);
+  border-radius: 4px;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.puzzlekey .pk-crypt-key {
+  margin: 0 0 0.4rem;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.puzzlekey .pk-crypt-input {
+  width: 100%;
+  text-align: center;
+  font-size: 1.2rem;
+  letter-spacing: 0.15em;
+}
+
+/* --- Image puzzle --- */
+
+.puzzlekey .pk-slots,
+.puzzlekey .pk-pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.puzzlekey .pk-pool {
+  min-height: 72px;
+  padding: 0.3rem;
+  border: 1px dashed var(--color-border-light-tertiary, #bbb);
+  border-radius: 4px;
+}
+
+.puzzlekey .pk-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.puzzlekey .pk-slot-label {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.puzzlekey .pk-slot-drop {
+  width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border-light-tertiary, #bbb);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.puzzlekey .pk-slot-drop.over,
+.puzzlekey .pk-pool.over {
+  border-color: rgba(60, 120, 180, 0.8);
+  background: rgba(60, 120, 180, 0.12);
+}
+
+.puzzlekey .pk-tile {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 3px;
+  cursor: grab;
+}
+
+.puzzlekey .pk-tile.dragging {
+  opacity: 0.4;
+}
+
+.puzzlekey .pk-tile.selected {
+  outline: 2px solid rgba(60, 120, 180, 0.9);
+}
+
+.puzzlekey .pk-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.puzzlekey .pk-preview img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+/* --- Directory markers --- */
+
+.pk-entry-button {
+  margin-left: auto;
+  padding: 0 0.25rem;
+  opacity: 0.75;
+  flex: 0 0 auto;
+}
+
+.pk-entry-button:hover {
+  opacity: 1;
+}
+
+.pk-is-locked {
+  opacity: 0.9;
+}

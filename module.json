@@ -1,38 +1,43 @@
 {
-  "name": "PuzzleKey",
-  "version": "0.1.0",
-  "title": "Puzzle Locks",
-  "description": "A module to create puzzle locks that can lock down tokens, journals, items, and actors until a puzzle is solved.",
-  "author": "Raffael",
-  "esmodules": [
-    "index.js"
+  "id": "puzzlekey",
+  "title": "PuzzleKey",
+  "description": "Sperrt Journale, Akteure, Gegenstände und Token hinter einem Rätsel. Vier Rätselarten: PIN, Schalterfolge, Kryptex und Bilderrätsel. Der SL stellt das Rätsel, die Gruppe löst es, und erst dann wird der Inhalt freigegeben.",
+  "version": "0.2.0",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "caydednd",
+      "url": "https://github.com/caydednd/PuzzleKey"
+    }
   ],
-  "scripts": [
-    "index.js"
+  "url": "https://github.com/caydednd/PuzzleKey",
+  "readme": "https://github.com/caydednd/PuzzleKey#readme",
+  "bugs": "https://github.com/caydednd/PuzzleKey/issues",
+  "changelog": "https://github.com/caydednd/PuzzleKey/releases",
+  "manifest": "https://github.com/caydednd/PuzzleKey/releases/latest/download/module.json",
+  "download": "https://github.com/caydednd/PuzzleKey/releases/download/v0.2.0/puzzlekey.zip",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14.363"
+  },
+  "esmodules": [
+    "scripts/puzzlekey.js"
   ],
   "styles": [
-    "styles.css"
+    "styles/puzzlekey.css"
   ],
   "languages": [
     {
       "lang": "de",
-      "name": "German",
+      "name": "Deutsch",
       "path": "lang/de.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
     }
   ],
-  "dependencies": [],
-  "relationships": {
-    "systems": [],
-    "requires": [],
-    "optional": []
-  },
-  "url": "https://github.com/caydednd/PuzzleKey",
-  "manifest": "https://github.com/caydednd/PuzzleKey/releases/latest/download/module.json",
-  "download": "https://github.com/caydednd/PuzzleKey/releases/download/v0.1.0/puzzle-locks-v0.1.0.zip",
-  "changelog": "https://github.com/caydednd/PuzzleKey/releases",
-  "flags": {},
-  "minimumCoreVersion": "14",
-  "compatibleCoreVersion": "14",
-  "library": false,
-  "socket": true
+  "socket": true,
+  "library": false
 }

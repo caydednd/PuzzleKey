@@ -1,52 +1,109 @@
 {
   "PUZZLEKEY": {
-    "MODULE": {
-      "NAME": "Puzzle Locks",
-      "DESCRIPTION": "Ein Modul zum Erstellen von Puzzle-Schlössern, die Token, Journaleinträge, Gegenstände und Akteure sperren, bis ein Puzzle gelöst ist."
+    "cfg": {
+      "close": "Schließen",
+      "digitsOnly": "Nur Ziffern",
+      "digitsOnlyHint": "Zeigt den Spielern ein Ziffernfeld statt eines Textfelds.",
+      "flavour": "Beschreibung für die Spieler",
+      "images": "Bilder in der richtigen Reihenfolge",
+      "imagesHint": "Ein Pfad pro Zeile, relativ zum Foundry-Datenverzeichnis. Die Reihenfolge hier ist die Lösung.",
+      "lock": "Sperren",
+      "macroPlaceholder": "Name oder ID",
+      "maxAttempts": "Versuche",
+      "maxAttemptsHint": "0 bedeutet unbegrenzt. Sind die Versuche aufgebraucht, läuft das Fehlschlag-Makro.",
+      "onFailure": "Makro bei Fehlschlag",
+      "onSuccess": "Makro bei Erfolg",
+      "preview": "Vorschau",
+      "push": "An alle schicken",
+      "remove": "Entfernen",
+      "removeConfirm": "Das Rätsel wird von diesem Dokument entfernt und die alten Rechte werden zurückgegeben.",
+      "revealObserver": "Beobachter",
+      "revealOwner": "Besitzer",
+      "revealTo": "Freigabe als",
+      "revealToHint": "Gilt nur, wenn vorher niemand Rechte hatte. Sonst werden die alten Rechte zurückgegeben.",
+      "save": "Speichern",
+      "secret": "Lösung (PIN)",
+      "secretHint": "Die Zeichenfolge, die eingegeben werden muss.",
+      "secretWord": "Lösungswort",
+      "secretWordHint": "Umlaute werden zu AE, OE, UE, ß zu SS. Nur Buchstaben zählen.",
+      "shift": "Verschiebung",
+      "shiftHint": "Bei 0 ist A = 1, bei 1 ist A = 2 und so weiter.",
+      "showKey": "Schlüssel mitliefern",
+      "showKeyHint": "Zeigt den Spielern, wie A auf eine Zahl abgebildet wird. Ohne Haken müssen sie den Schlüssel im Spiel finden.",
+      "slotLabels": "Beschriftung der Felder",
+      "slotLabelsHint": "Optional, mit Komma getrennt. Leer lassen für eine schlichte Nummerierung.",
+      "stateLocked": "Gesperrt.",
+      "stateNone": "Noch kein Rätsel gespeichert.",
+      "stateOpen": "Gespeichert, aber offen.",
+      "stateSolved": "Gelöst und freigegeben.",
+      "switchLabels": "Beschriftung der Schalter",
+      "switchLabelsHint": "Mit Komma getrennt, in der Reihenfolge, in der sie angezeigt werden.",
+      "switchOrder": "Richtige Reihenfolge",
+      "switchOrderHint": "Positionsnummern, mit Komma getrennt. 1 ist der erste Schalter oben. Beispiel: 3, 1, 4, 2",
+      "test": "Ansehen",
+      "title": "Überschrift",
+      "type": "Rätselart",
+      "unlock": "Freigeben"
     },
-    "PUZZLE": {
-      "PIN": {
-        "NAME": "PIN-Schloss",
-        "DESCRIPTION": "Geben Sie die PIN ein, um zu entsperren",
-        "PLACEHOLDER": "####",
-        "SUCCESS": "Puzzle gelöst! Das Dokument ist nun entsperrt.",
-        "FAILURE": "Falsche PIN. Versuch {attempts}/{maxAttempts}",
-        "ATTEMPTS_EXHAUSTED": "Versuche aufgebraucht! PIN-Schloss wurde zurückgesetzt."
-      },
-      "SWITCH": {
-        "NAME": "Schalter-Schloss",
-        "DESCRIPTION": "Aktivieren Sie die Schalter in der richtigen Reihenfolge",
-        "SUCCESS": "Puzzle gelöst! Das Dokument ist nun entsperrt.",
-        "FAILURE": "Falsche Reihenfolge. Versuch {attempts}/{maxAttempts}",
-        "ATTEMPTS_EXHAUSTED": "Versuche aufgebraucht! Schalter-Schloss wurde zurückgesetzt."
-      },
-      "CRYPTTEX": {
-        "NAME": "Kryptex-Schloss",
-        "DESCRIPTION": "Ersetzen Sie die Buchstaben durch Zahlen, um das geheime Wort zu bilden",
-        "HINT": "Jeder Buchstabe steht für eine Zahl (0-9). Das gleiche Zeichen steht immer für die gleiche Zahl, unterschiedliche Zeichen für unterschiedliche Zahlen.",
-        "SUCCESS": "Puzzle gelöst! Das Dokument ist nun entsperrt.",
-        "FAILURE": "Falscher Code. Versuch {attempts}/{maxAttempts}",
-        "ATTEMPTS_EXHAUSTED": "Versuche aufgebraucht! Kryptex-Schloss wurde zurückgesetzt."
-      },
-      "IMAGE": {
-        "NAME": "Bild-Schloss",
-        "DESCRIPTION": "Platzieren Sie die Objekte in die richtigen Slots",
-        "SUCCESS": "Puzzle gelöst! Das Dokument ist nun entsperrt.",
-        "FAILURE": "Falsche Platzierung. Versuch {attempts}/{maxAttempts}",
-        "ATTEMPTS_EXHAUSTED": "Versuche aufgebraucht! Bild-Schloss wurde zurückgesetzt."
-      }
+    "crypttex": {
+      "key": "Schlüssel: A = {n}",
+      "noKey": "Der Schlüssel steht nicht auf dem Kryptex.",
+      "placeholder": "Lösungswort eingeben"
     },
-    "UI": {
-      "UNLOCK": "Entsperren",
-      "SUBMIT": "Überprüfen",
-      "CANCEL": "Abbrechen",
-      "ATTEMPTS_REMAINING": "{attempts}/{maxAttempts} Versuche verblieben"
+    "dlg": {
+      "attemptsLeft": "Verbleibende Versuche: {n}",
+      "exhausted": "Die Versuche sind aufgebraucht.",
+      "reset": "Zurücksetzen",
+      "solved": "Gelöst. Der Inhalt ist freigegeben.",
+      "try": "Versuchen",
+      "wrong": "Das war nicht richtig."
     },
-    "SETTINGS": {
-      "ENABLED": "Puzzle Locks aktivieren",
-      "ENABLED_HINT": "Aktiviert oder deaktiviert das Puzzle Locks Modul global",
-      "MAX_ATTEMPTS": "Maximale Versuche",
-      "MAX_ATTEMPTS_HINT": "Maximale Anzahl an fehlgeschlagenen Versuchen vor Reset"
+    "err": {
+      "gone": "Dieses Dokument gibt es nicht mehr.",
+      "imagesCount": "Mindestens zwei Bilder angeben.",
+      "noLetters": "Das Lösungswort braucht mindestens einen Buchstaben.",
+      "noLock": "An diesem Dokument hängt kein Rätsel.",
+      "noSecret": "Bitte eine Lösung eintragen.",
+      "notLockable": "Diesen Dokumenttyp kann PuzzleKey nicht sperren.",
+      "switchLabels": "Mindestens zwei Schalter angeben.",
+      "switchOrderDup": "In der Reihenfolge steht ein Schalter doppelt.",
+      "switchOrderEmpty": "Bitte die richtige Reihenfolge angeben.",
+      "switchOrderRange": "Die Reihenfolge nennt Schalter {n}, den es nicht gibt."
+    },
+    "image": {
+      "hint": "Die Bilder in die Felder ziehen. Ein Bild zurück in die Ablage ziehen nimmt es wieder heraus."
+    },
+    "msg": {
+      "exhausted": "Die Versuche an \"{name}\" sind aufgebraucht.",
+      "locked": "Gesperrt. Jetzt kannst du das Rätsel an die Gruppe schicken.",
+      "macroFailed": "Das Makro \"{key}\" ist fehlgeschlagen. Einzelheiten stehen in der Konsole.",
+      "macroMissing": "Makro \"{key}\" nicht gefunden.",
+      "saved": "Das Rätsel ist gespeichert.",
+      "solved": "Das Rätsel an \"{name}\" ist gelöst.",
+      "solvedBy": "{who} hat das Rätsel an \"{name}\" gelöst."
+    },
+    "pin": {
+      "placeholder": "Code eingeben"
+    },
+    "set": {
+      "announce": "Erfolg im Chat melden",
+      "announceHint": "Schreibt eine Nachricht in den Chat, sobald ein Rätsel gelöst ist.",
+      "retry": "Spieler dürfen erneut öffnen",
+      "retryHint": "Erlaubt es Spielern, ein gesperrtes Dokument im Verzeichnis erneut anzuklicken und das Rätsel noch einmal zu öffnen."
+    },
+    "switch": {
+      "hint": "Die Schalter in der richtigen Reihenfolge betätigen. Noch einmal klicken nimmt einen Schalter zurück."
+    },
+    "type": {
+      "crypttex": "Kryptex",
+      "image": "Bilderrätsel",
+      "pin": "PIN-Schloss",
+      "switch": "Schalter-Rätsel"
+    },
+    "ui": {
+      "editPuzzle": "Rätsel bearbeiten",
+      "openPuzzle": "Rätsel öffnen",
+      "puzzleKey": "PuzzleKey"
     }
   }
 }
