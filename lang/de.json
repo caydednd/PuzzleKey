@@ -1,0 +1,52 @@
+{
+  "PUZZLEKEY": {
+    "MODULE": {
+      "NAME": "Puzzle Locks",
+      "DESCRIPTION": "Ein Modul zum Erstellen von Puzzle-Schlössern, die Token, Journaleinträge, Gegenstände und Akteure sperren, bis ein Puzzle gelöst ist."
+    },
+    "PUZZLE": {
+      "PIN": {
+        "NAME": "PIN-Schloss",
+        "DESCRIPTION": "Geben Sie die PIN ein, um zu entsperren",
+        "PLACEHOLDER": "####",
+        "SUCCESS": "Puzzle gelöst! Das Dokument ist nun entsperrt.",
+        "FAILURE": "Falsche PIN. Versuch {attempts}/{maxAttempts}",
+        "ATTEMPTS_EXHAUSTED": "Versuche aufgebraucht! PIN-Schloss wurde zurückgesetzt."
+      },
+      "SWITCH": {
+        "NAME": "Schalter-Schloss",
+        "DESCRIPTION": "Aktivieren Sie die Schalter in der richtigen Reihenfolge",
+        "SUCCESS": "Puzzle gelöst! Das Dokument ist nun entsperrt.",
+        "FAILURE": "Falsche Reihenfolge. Versuch {attempts}/{maxAttempts}",
+        "ATTEMPTS_EXHAUSTED": "Versuche aufgebraucht! Schalter-Schloss wurde zurückgesetzt."
+      },
+      "CRYPTTEX": {
+        "NAME": "Kryptex-Schloss",
+        "DESCRIPTION": "Ersetzen Sie die Buchstaben durch Zahlen, um das geheime Wort zu bilden",
+        "HINT": "Jeder Buchstabe steht für eine Zahl (0-9). Das gleiche Zeichen steht immer für die gleiche Zahl, unterschiedliche Zeichen für unterschiedliche Zahlen.",
+        "SUCCESS": "Puzzle gelöst! Das Dokument ist nun entsperrt.",
+        "FAILURE": "Falscher Code. Versuch {attempts}/{maxAttempts}",
+        "ATTEMPTS_EXHAUSTED": "Versuche aufgebraucht! Kryptex-Schloss wurde zurückgesetzt."
+      },
+      "IMAGE": {
+        "NAME": "Bild-Schloss",
+        "DESCRIPTION": "Platzieren Sie die Objekte in die richtigen Slots",
+        "SUCCESS": "Puzzle gelöst! Das Dokument ist nun entsperrt.",
+        "FAILURE": "Falsche Platzierung. Versuch {attempts}/{maxAttempts}",
+        "ATTEMPTS_EXHAUSTED": "Versuche aufgebraucht! Bild-Schloss wurde zurückgesetzt."
+      }
+    },
+    "UI": {
+      "UNLOCK": "Entsperren",
+      "SUBMIT": "Überprüfen",
+      "CANCEL": "Abbrechen",
+      "ATTEMPTS_REMAINING": "{attempts}/{maxAttempts} Versuche verblieben"
+    },
+    "SETTINGS": {
+      "ENABLED": "Puzzle Locks aktivieren",
+      "ENABLED_HINT": "Aktiviert oder deaktiviert das Puzzle Locks Modul global",
+      "MAX_ATTEMPTS": "Maximale Versuche",
+      "MAX_ATTEMPTS_HINT": "Maximale Anzahl an fehlgeschlagenen Versuchen vor Reset"
+    }
+  }
+}
