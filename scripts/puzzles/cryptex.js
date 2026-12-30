@@ -1,5 +1,4 @@
-import { esc, t } from '../util.js';
-import { getLock } from '../locks.js';
+import { esc, t, keep, forget, lockOf } from '../util.js';
 
 const CHARSETS = {
   alpha: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
@@ -59,24 +58,49 @@ function scramble(cfg) {
  */
 function positions(cfg, app) {
   const want = solution(cfg).length;
-  if (!Array.isArray(app?._pkDials) || app._pkDials.length !== want) {
-    const fresh = scramble(cfg);
-    if (app) app._pkDials = fresh;
-    return fresh;
-  }
-  return app._pkDials;
+  return keep(app, 'cryptexDials', () => scramble(cfg),
+    (held) => Array.isArray(held) && held.length === want);
+}
+
+/**
+ * What the lamps say about one try, the way a round of Mastermind reads:
+ * green where the character is right and in the right place, amber where it
+ * belongs somewhere else in the word, dark where it does not belong at all.
+ * A character that stands twice only lights amber as often as the word holds
+ * it, so counting the lamps stays honest.
+ */
+export function lamps(cfg, code) {
+  const want = solution(cfg).split('');
+  const got = String(code ?? '').split('');
+  const out = got.map(() => 'absent');
+  const spare = {};
+
+  got.forEach((ch, i) => {
+    if (ch === want[i]) out[i] = 'exact';
+    else if (want[i] !== undefined) spare[want[i]] = (spare[want[i]] ?? 0) + 1;
+  });
+  got.forEach((ch, i) => {
+    if (out[i] === 'exact') return;
+    if (spare[ch] > 0) {
+      out[i] = 'present';
+      spare[ch] -= 1;
+    }
+  });
+  return out;
 }
 
 /**
  * Walzen-Kryptex: a row of drums the players turn until the right characters
- * stand between the two pointers.
+ * stand between the two pointers. With the lamps switched on it answers every
+ * wrong try the way Mastermind does, which turns the cryptex from guesswork
+ * into something a group can reason its way through.
  */
 export const CryptexPuzzle = {
   type: 'cryptex',
   label: () => t('type.cryptex', 'Kryptex'),
   icon: 'fa-solid fa-scroll',
 
-  defaults: () => ({ secret: 'ROSE', charset: 'alpha' }),
+  defaults: () => ({ secret: 'ROSE', charset: 'alpha', lamps: false }),
 
   configHtml(cfg) {
     const shown = solution(cfg);
@@ -99,6 +123,13 @@ export const CryptexPuzzle = {
         <p class="hint">${t('cfg.charsetHint', 'Was auf den Walzen steht. Zeichen, die hier fehlen, fallen aus dem Lösungswort heraus.')}</p>
       </div>
       <div class="form-group">
+        <label>${t('cfg.lamps', 'Rückmeldelichter')}</label>
+        <div class="form-fields">
+          <input type="checkbox" name="lamps" ${cfg.lamps ? 'checked' : ''}>
+        </div>
+        <p class="hint">${t('cfg.lampsHint', 'Nach jedem Fehlversuch zeigt jede Walze ein Licht: grün für richtiges Zeichen an richtiger Stelle, gelb für richtiges Zeichen an falscher Stelle, dunkel für ein Zeichen, das gar nicht vorkommt.')}</p>
+      </div>
+      <div class="form-group">
         <label>${t('cfg.preview', 'Vorschau')}</label>
         <div class="form-fields">
           <code class="pk-preview">${esc(shown.split('').join(' ') || '—')}</code>
@@ -111,6 +142,7 @@ export const CryptexPuzzle = {
     return {
       secret: form.elements.secret?.value ?? '',
       charset: form.elements.charset?.value ?? 'alpha',
+      lamps: !!form.elements.lamps?.checked,
     };
   },
 
@@ -127,8 +159,10 @@ export const CryptexPuzzle = {
 
   puzzleHtml(cfg) {
     const count = solution(cfg).length;
+    const lamp = cfg.lamps ? '<span class="pk-cryptex-lamp" data-state=""></span>' : '';
     const dials = Array.from({ length: count }, (_, i) => `
       <div class="pk-cryptex-dial" data-dial="${i}">
+        ${lamp}
         <button type="button" class="pk-cryptex-step" data-step="-1"
                 aria-label="${t('cryptex.up', 'Walze {n} nach oben', { n: i + 1 })}">
           <i class="fa-solid fa-caret-up"></i>
@@ -143,6 +177,13 @@ export const CryptexPuzzle = {
         </button>
       </div>`).join('');
 
+    const legend = cfg.lamps ? `
+      <ul class="pk-cryptex-legend">
+        <li><span class="pk-cryptex-lamp" data-state="exact"></span> ${t('cryptex.lampExact', 'Richtiges Zeichen, richtige Stelle')}</li>
+        <li><span class="pk-cryptex-lamp" data-state="present"></span> ${t('cryptex.lampPresent', 'Kommt vor, aber woanders')}</li>
+        <li><span class="pk-cryptex-lamp" data-state="absent"></span> ${t('cryptex.lampAbsent', 'Kommt nicht vor')}</li>
+      </ul>` : '';
+
     return `
       <div class="pk-cryptex">
         <p class="pk-cryptex-hint">${t('cryptex.hint', 'Dreht die Walzen, bis das Lösungswort zwischen den Pfeilen steht.')}</p>
@@ -151,14 +192,16 @@ export const CryptexPuzzle = {
           <div class="pk-cryptex-dials">${dials}</div>
           <div class="pk-cryptex-cap right"><i class="fa-solid fa-caret-left"></i></div>
         </div>
+        ${legend}
       </div>`;
   },
 
   wire(root, app) {
-    const cfg = getLock(app?.document)?.config ?? {};
+    const cfg = lockOf(app)?.config ?? {};
     const chars = charset(cfg);
     const at = positions(cfg, app);
     const drums = [...root.querySelectorAll('.pk-cryptex-dial')];
+    const shown = app?._pkState?.cryptexLamps ?? null;
 
     const paint = () => {
       drums.forEach((dial, i) => {
@@ -172,9 +215,19 @@ export const CryptexPuzzle = {
       root.dataset.code = at.map((i) => chars[wrap(i, chars.length)]).join('');
     };
 
+    // The lamps belong to the try that earned them, so turning a drum puts
+    // them out: a light next to a character nobody tried would be a lie.
+    const douse = () => {
+      if (app?._pkState) delete app._pkState.cryptexLamps;
+      for (const light of root.querySelectorAll('.pk-cryptex-dial .pk-cryptex-lamp')) {
+        light.dataset.state = '';
+        light.removeAttribute('title');
+      }
+    };
+
     const step = (i, delta) => {
       at[i] = wrap((at[i] ?? 0) + delta, chars.length);
-      if (app) app._pkDials = at;
+      douse();
       paint();
     };
 
@@ -195,15 +248,36 @@ export const CryptexPuzzle = {
       });
     });
 
+    if (Array.isArray(shown)) {
+      const words = {
+        exact: t('cryptex.lampExact', 'Richtiges Zeichen, richtige Stelle'),
+        present: t('cryptex.lampPresent', 'Kommt vor, aber woanders'),
+        absent: t('cryptex.lampAbsent', 'Kommt nicht vor'),
+      };
+      drums.forEach((dial, i) => {
+        const light = dial.querySelector('.pk-cryptex-lamp');
+        if (!light || !shown[i]) return;
+        light.dataset.state = shown[i];
+        light.setAttribute('title', words[shown[i]] ?? '');
+      });
+    }
+
     paint();
   },
 
   /** The reset button turns the drums back to a fresh scramble. */
   reset(app) {
-    if (app) app._pkDials = null;
+    forget(app, 'cryptexDials');
+    forget(app, 'cryptexLamps');
   },
 
-  check(cfg, root) {
-    return String(root.dataset.code ?? '') === solution(cfg);
+  check(cfg, root, app) {
+    const code = String(root.dataset.code ?? '');
+    const right = code === solution(cfg);
+    if (!right && cfg.lamps && app) {
+      if (!app._pkState) app._pkState = {};
+      app._pkState.cryptexLamps = lamps(cfg, code);
+    }
+    return right;
   },
 };

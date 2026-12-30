@@ -390,3 +390,459 @@
   font-size: 1.05rem;
   opacity: 1;
 }
+
+/* --- Kryptex: the lamps above the drums ---
+   One lamp per drum, dark until an answer was wrong. */
+
+.puzzlekey .pk-cryptex-lamp {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  border: 1px solid var(--pk-brass-dark);
+  background: #241a0a;
+}
+
+.puzzlekey .pk-cryptex-lamp[data-state='exact'] {
+  background: #4caf50;
+  box-shadow: 0 0 6px rgba(76, 175, 80, 0.8);
+}
+
+.puzzlekey .pk-cryptex-lamp[data-state='present'] {
+  background: #e0b33a;
+  box-shadow: 0 0 6px rgba(224, 179, 58, 0.8);
+}
+
+.puzzlekey .pk-cryptex-lamp[data-state='absent'] {
+  background: #3a3a3a;
+}
+
+.puzzlekey .pk-cryptex-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+.puzzlekey .pk-cryptex-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* --- Lückentext --- */
+
+.puzzlekey .pk-cloze-text {
+  margin: 0;
+  line-height: 2.1;
+}
+
+.puzzlekey .pk-cloze-gap {
+  display: inline-block;
+  min-width: 4rem;
+  margin: 0 0.15rem;
+  padding: 0 0.25rem;
+  border: none;
+  border-bottom: 2px solid var(--color-border-dark-primary, #666);
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.06);
+  text-align: center;
+}
+
+.puzzlekey .pk-cloze-gap:focus {
+  outline: none;
+  border-bottom-color: #c59b43;
+  box-shadow: 0 2px 0 rgba(197, 155, 67, 0.4);
+}
+
+/* --- Symbol-Tastenfeld --- */
+
+.puzzlekey .pk-symbols {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.puzzlekey .pk-symbol-hint {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.85;
+  text-align: center;
+}
+
+.puzzlekey .pk-symbol-display {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.puzzlekey .pk-symbol-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 1px solid var(--color-border-dark-primary, #666);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.25);
+  font-size: 1.1rem;
+}
+
+.puzzlekey .pk-symbol-slot.filled {
+  border-color: #c59b43;
+  color: #f3d78a;
+}
+
+.puzzlekey .pk-symbol-pad {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.3rem;
+}
+
+.puzzlekey .pk-symbol {
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border: 1px solid var(--color-border-dark-primary, #666);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.puzzlekey .pk-symbol:hover {
+  border-color: #c59b43;
+  color: #f3d78a;
+}
+
+.puzzlekey .pk-symbol-undo {
+  align-self: center;
+}
+
+/* --- Kachel drehen --- */
+
+.puzzlekey .pk-rotate-grid {
+  display: grid;
+  gap: 3px;
+  width: min(100%, 18rem);
+  margin: 0 auto;
+  padding: 3px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.puzzlekey .pk-rotate-tile {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid var(--color-border-dark-primary, #666);
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.05);
+  background-repeat: no-repeat;
+  cursor: pointer;
+  transition: transform 0.18s ease;
+}
+
+.puzzlekey .pk-rotate-tile .pk-rotate-face {
+  display: block;
+  font-size: 1.4rem;
+  transition: transform 0.18s ease;
+}
+
+.puzzlekey .pk-rotate-tile.upright {
+  border-color: #c59b43;
+}
+
+/* --- Schiebepuzzle --- */
+
+.puzzlekey .pk-slide-grid {
+  display: grid;
+  gap: 3px;
+  width: min(100%, 18rem);
+  margin: 0 auto;
+  padding: 3px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.puzzlekey .pk-slide-cell {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid var(--color-border-dark-primary, #666);
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.08);
+  background-repeat: no-repeat;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.puzzlekey .pk-slide-cell.gap {
+  border-style: dashed;
+  background: rgba(0, 0, 0, 0.5);
+  cursor: default;
+}
+
+/* --- Ringe ausrichten --- */
+
+.puzzlekey .pk-rings {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.puzzlekey .pk-rings-hint {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.85;
+  text-align: center;
+}
+
+.puzzlekey .pk-rings-stack {
+  position: relative;
+  width: min(100%, 16rem);
+  aspect-ratio: 1;
+}
+
+.puzzlekey .pk-rings-pointer {
+  position: absolute;
+  top: -0.9rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #f3d78a;
+  font-size: 1.1rem;
+}
+
+.puzzlekey .pk-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 2px solid #8a6d28;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0) 60%, rgba(197, 155, 67, 0.12) 100%);
+  transform-origin: center;
+  transition: transform 0.2s ease;
+  /* The stack centres every ring on the same point. */
+  margin: 0;
+  translate: -50% -50%;
+}
+
+.puzzlekey .pk-ring.aligned {
+  border-color: #f3d78a;
+  box-shadow: 0 0 8px rgba(243, 215, 138, 0.4);
+}
+
+.puzzlekey .pk-ring-notch {
+  position: absolute;
+  top: -0.35rem;
+  left: 50%;
+  width: 0.5rem;
+  height: 0.7rem;
+  margin-left: -0.25rem;
+  border-radius: 2px;
+  background: #c59b43;
+}
+
+.puzzlekey .pk-rings-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 100%;
+}
+
+.puzzlekey .pk-ring-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.puzzlekey .pk-ring-name {
+  min-width: 5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.puzzlekey .pk-ring-step {
+  width: 2rem;
+  padding: 0;
+  border: 1px solid var(--color-border-dark-primary, #666);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+}
+
+/* --- Zuordnung --- */
+
+.puzzlekey .pk-match-hint {
+  margin: 0 0 0.4rem;
+  font-size: 0.9rem;
+  opacity: 0.85;
+  text-align: center;
+}
+
+.puzzlekey .pk-match-board {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 3rem;
+}
+
+.puzzlekey .pk-match-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.puzzlekey .pk-match-lines line {
+  stroke: #c59b43;
+  stroke-width: 2;
+}
+
+.puzzlekey .pk-match-column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.puzzlekey .pk-match-item {
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--color-border-dark-primary, #666);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  text-align: center;
+  cursor: pointer;
+}
+
+.puzzlekey .pk-match-item.picked {
+  border-color: #f3d78a;
+  box-shadow: 0 0 6px rgba(243, 215, 138, 0.4);
+}
+
+.puzzlekey .pk-match-item.joined {
+  border-color: #c59b43;
+  background: rgba(197, 155, 67, 0.16);
+}
+
+/* --- Logik-Raster --- */
+
+.puzzlekey .pk-nono-hint {
+  margin: 0 0 0.4rem;
+  font-size: 0.9rem;
+  opacity: 0.85;
+  text-align: center;
+}
+
+.puzzlekey .pk-nono-grid {
+  display: grid;
+  gap: 2px;
+  justify-content: center;
+}
+
+.puzzlekey .pk-nono-clue {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  font-size: 0.75rem;
+  line-height: 1.1;
+  opacity: 0.9;
+}
+
+.puzzlekey .pk-nono-clue.row {
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 0.3rem;
+  white-space: nowrap;
+}
+
+.puzzlekey .pk-nono-cell {
+  aspect-ratio: 1;
+  min-width: 1.6rem;
+  padding: 0;
+  border: 1px solid var(--color-border-dark-primary, #666);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.puzzlekey .pk-nono-cell.filled {
+  background: #c59b43;
+  border-color: #f3d78a;
+}
+
+.puzzlekey .pk-nono-cell.crossed {
+  color: #a33;
+}
+
+/* --- Melodie --- */
+
+.puzzlekey .pk-melody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.puzzlekey .pk-melody-hint {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.85;
+  text-align: center;
+}
+
+.puzzlekey .pk-melody-display {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.puzzlekey .pk-melody-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--color-border-dark-primary, #666);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.25);
+  font-weight: 600;
+}
+
+.puzzlekey .pk-melody-slot.filled {
+  border-color: #c59b43;
+  color: #f3d78a;
+}
+
+.puzzlekey .pk-melody-keys {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.puzzlekey .pk-melody-key {
+  width: 2.2rem;
+  height: 4.5rem;
+  padding: 0;
+  border: 1px solid var(--color-border-dark-primary, #666);
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(180deg, #e9e2d2 0%, #bcb3a0 100%);
+  color: #2c1f07;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.puzzlekey .pk-melody-key.struck {
+  background: linear-gradient(180deg, #f3d78a 0%, #c59b43 100%);
+}
+
+.puzzlekey .pk-melody-label {
+  display: block;
+  margin-top: 2.6rem;
+}

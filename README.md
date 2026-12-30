@@ -12,6 +12,14 @@ wird der Inhalt freigegeben.
 | **Schalter-Rätsel** | Benannte Schalter in der richtigen Reihenfolge betätigen. |
 | **Kryptex** | Messingwalzen drehen, bis das Lösungswort zwischen den Pfeilen steht. |
 | **Bilderrätsel** | Bilder per Drag & Drop in die richtigen Felder ziehen. |
+| **Lückentext** | Fehlende Wörter in einen Text eintragen. |
+| **Symbol-Tastenfeld** | Sinnbilder in der richtigen Folge antippen. |
+| **Kachel drehen** | Verdrehte Bildkacheln wieder geradestellen. |
+| **Schiebepuzzle** | Kacheln über die freie Lücke in ihre Ordnung schieben. |
+| **Ringe ausrichten** | Ineinanderliegende Ringe auf eine Linie drehen. |
+| **Zuordnung** | Begriffe mit gezogenen Linien paarweise verbinden. |
+| **Logik-Raster** | Ein Nonogramm nach den Zahlen am Rand ausmalen. |
+| **Melodie** | Eine Tonfolge auf sieben Tasten nachspielen. |
 
 ## Tutorial
 

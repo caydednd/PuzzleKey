@@ -2,24 +2,44 @@
   "PUZZLEKEY": {
     "cfg": {
       "attemptsUsed": "Versuche: {used} von {max}",
+      "caseSensitive": "Groß- und Kleinschreibung beachten",
+      "caseSensitiveHint": "Normalerweise ist beides erlaubt, und Leerzeichen am Rand zählen nicht.",
       "charset": "Zeichensatz",
       "charsetAlnum": "Buchstaben und Zahlen",
       "charsetAlpha": "Buchstaben (A–Z)",
       "charsetHint": "Was auf den Walzen steht. Zeichen, die hier fehlen, fallen aus dem Lösungswort heraus.",
       "charsetNum": "Zahlen (0–9)",
       "close": "Schließen",
+      "clozePreviewHint": "{n} Lücken.",
+      "clozeText": "Text mit Lücken",
+      "clozeTextHint": "Alles in eckigen Klammern wird zur Lücke: Der [schnelle] braune Fuchs. Das Wort in den Klammern ist die Lösung.",
       "cryptexPreviewHint": "{n} Walzen.",
       "digitsOnly": "Nur Ziffern",
       "digitsOnlyHint": "Zeigt den Spielern ein Ziffernfeld statt eines Textfelds.",
       "flavour": "Beschreibung für die Spieler",
+      "gridSize": "Kacheln je Seite",
+      "gridSizeHint": "Zwischen 2 und 5. Drei mal drei ist ein guter Anfang.",
+      "image": "Bild",
       "images": "Bilder in der richtigen Reihenfolge",
       "imagesHint": "Ein Pfad pro Zeile, relativ zum Foundry-Datenverzeichnis. Die Reihenfolge hier ist die Lösung.",
+      "lamps": "Rückmeldelichter",
+      "lampsHint": "Nach jedem Fehlversuch zeigt jede Walze ein Licht: grün für richtiges Zeichen an richtiger Stelle, gelb für richtiges Zeichen an falscher Stelle, dunkel für ein Zeichen, das gar nicht vorkommt.",
       "lock": "Sperren",
       "macroPlaceholder": "Name oder ID",
+      "matchPairs": "Paare",
+      "matchPairsHint": "Ein Paar je Zeile, die beiden Hälften mit einem Gleichheitszeichen trennen: Sonne = Tag.",
+      "matchPreviewHint": "{n} Paare. Die rechte Spalte wird gemischt.",
       "maxAttempts": "Versuche",
       "maxAttemptsHint": "0 bedeutet unbegrenzt. Sind die Versuche aufgebraucht, nimmt das Rätsel nichts mehr an, bis du es hier wieder freigibst. Dabei läuft auch das Fehlschlag-Makro.",
+      "melody": "Melodie",
+      "melodyHint": "Die Töne C bis B, durch Leerzeichen getrennt: D F C A.",
+      "melodyPreviewHint": "{n} Töne. Die Spieler sehen jeden gespielten Ton auch als Buchstaben, falls der Ton stumm bleibt.",
+      "nonoPattern": "Muster",
+      "nonoPatternHint": "Eine Zeile je Rasterzeile: # für eine gefüllte Zelle, Punkt für eine leere. Höchstens 10 mal 10.",
+      "nonoPreviewHint": "{n} gefüllte Zellen.",
       "onFailure": "Makro bei Fehlschlag",
       "onSuccess": "Makro bei Erfolg",
+      "pick": "Bild wählen",
       "preview": "Vorschau",
       "push": "An alle schicken",
       "remove": "Entfernen",
@@ -29,11 +49,18 @@
       "revealOwner": "Besitzer",
       "revealTo": "Freigabe als",
       "revealToHint": "Gilt nur, wenn vorher niemand Rechte hatte. Sonst werden die alten Rechte zurückgegeben.",
+      "ringCount": "Anzahl Ringe",
+      "ringCountHint": "Zwischen 2 und 5 Ringen.",
+      "ringSteps": "Rasten je Umdrehung",
+      "ringStepsHint": "Je mehr Rasten, desto länger dauert das Ausrichten. Acht ist ein guter Wert.",
+      "rotateImageHint": "Ein möglichst quadratisches Bild. Ohne Bild bekommen die Kacheln Pfeile, die alle nach oben zeigen müssen.",
       "save": "Speichern",
       "secret": "Lösung (PIN)",
       "secretHint": "Die Zeichenfolge, die eingegeben werden muss.",
       "secretWord": "Lösungswort",
       "secretWordHint": "Umlaute werden zu AE, OE, UE, ß zu SS. Jedes Zeichen bekommt eine Walze.",
+      "slideImageHint": "Ohne Bild bekommen die Kacheln Zahlen, die in die richtige Reihenfolge gebracht werden müssen.",
+      "slideSizeHint": "Drei mal drei dauert ein paar Minuten, vier mal vier deutlich länger.",
       "slotLabels": "Beschriftung der Felder",
       "slotLabelsHint": "Optional, mit Komma getrennt. Leer lassen für eine schlichte Nummerierung.",
       "stateBlocked": "Versuche aufgebraucht — das Rätsel nimmt nichts mehr an.",
@@ -45,15 +72,26 @@
       "switchLabelsHint": "Mit Komma getrennt, in der Reihenfolge, in der sie angezeigt werden.",
       "switchOrder": "Richtige Reihenfolge",
       "switchOrderHint": "Positionsnummern, mit Komma getrennt. 1 ist der erste Schalter oben. Beispiel: 3, 1, 4, 2",
+      "symbolCode": "Reihenfolge der Symbole",
+      "symbolCodeHint": "Namen mit Leerzeichen oder Komma trennen. Zur Auswahl stehen: {list}",
+      "symbolPad": "Symbole auf dem Feld",
+      "symbolPadHint": "Leer lassen für alle zwölf. Sonst nur diese, die Symbole der Lösung kommen immer dazu.",
+      "symbolPreviewHint": "{n} Symbole in der Lösung.",
       "test": "Ansehen",
       "title": "Überschrift",
       "type": "Rätselart",
       "unlock": "Freigeben"
     },
+    "cloze": {
+      "gap": "Lücke {n}"
+    },
     "cryptex": {
       "dial": "Walze {n}",
       "down": "Walze {n} nach unten",
       "hint": "Dreht die Walzen, bis das Lösungswort zwischen den Pfeilen steht.",
+      "lampAbsent": "Kommt nicht vor",
+      "lampExact": "Richtiges Zeichen, richtige Stelle",
+      "lampPresent": "Kommt vor, aber woanders",
       "up": "Walze {n} nach oben"
     },
     "dlg": {
@@ -67,20 +105,37 @@
       "wrong": "Das war nicht richtig."
     },
     "err": {
+      "emptyGap": "Eine Lücke ist leer. In jede Klammer gehört das gesuchte Wort.",
       "gone": "Dieses Dokument gibt es nicht mehr.",
       "imagesCount": "Mindestens zwei Bilder angeben.",
+      "longMelody": "Mehr als zwölf Töne sind kaum zu merken.",
+      "matchPairs": "Es braucht mindestens zwei Paare, je eins pro Zeile mit Gleichheitszeichen.",
       "noCryptexChars": "Das Lösungswort braucht mindestens ein Zeichen aus dem gewählten Zeichensatz.",
+      "noGaps": "Der Text braucht mindestens eine Lücke in eckigen Klammern.",
       "noLock": "An diesem Dokument hängt kein Rätsel.",
+      "nonoBig": "Mehr als 10 mal 10 Zellen passen nicht ins Fenster.",
+      "nonoBlank": "Im Muster ist keine einzige Zelle gefüllt.",
+      "nonoEmpty": "Das Muster braucht mindestens eine Zeile.",
+      "noNotes": "Die Melodie braucht mindestens einen Ton zwischen C und B.",
       "noSecret": "Bitte eine Lösung eintragen.",
+      "noSymbols": "Bitte mindestens ein Symbol als Lösung angeben.",
       "notLockable": "Diesen Dokumenttyp kann PuzzleKey nicht sperren.",
       "switchLabels": "Mindestens zwei Schalter angeben.",
       "switchOrderDup": "In der Reihenfolge steht ein Schalter doppelt.",
       "switchOrderEmpty": "Bitte die richtige Reihenfolge angeben.",
       "switchOrderRange": "Die Reihenfolge nennt Schalter {n}, den es nicht gibt.",
-      "tooManyDials": "Mehr als 12 Walzen passen nicht ins Fenster."
+      "tooManyDials": "Mehr als 12 Walzen passen nicht ins Fenster.",
+      "unknownSymbol": "Unbekanntes Symbol: {name}"
     },
     "image": {
       "hint": "Die Bilder in die Felder ziehen. Ein Bild zurück in die Ablage ziehen nimmt es wieder heraus."
+    },
+    "match": {
+      "hint": "Erst links, dann rechts antippen. Ein zweiter Druck löst die Verbindung wieder."
+    },
+    "melody": {
+      "hint": "Spielt die Melodie auf den Klangstäben. Jeder Ton erscheint auch als Buchstabe.",
+      "undo": "Letzten Ton zurücknehmen"
     },
     "msg": {
       "attemptsReset": "Die Versuche sind wieder freigegeben.",
@@ -92,8 +147,22 @@
       "solved": "Das Rätsel an \"{name}\" ist gelöst.",
       "solvedBy": "{who} hat das Rätsel an \"{name}\" gelöst."
     },
+    "nonogram": {
+      "cell": "Zeile {r}, Spalte {c}",
+      "hint": "Die Zahlen sagen, wie viele Zellen am Stück gefüllt sind. Erster Klick füllt, zweiter streicht durch, dritter leert."
+    },
     "pin": {
       "placeholder": "Code eingeben"
+    },
+    "rings": {
+      "hint": "Alle Kerben müssen unter dem Zeiger stehen.",
+      "left": "Ring {n} nach links",
+      "right": "Ring {n} nach rechts",
+      "ring": "Ring {n}"
+    },
+    "rotate": {
+      "hint": "Jeder Klick dreht eine Kachel um eine Vierteldrehung. Das Bild muss wieder zusammenpassen.",
+      "tile": "Kachel {n}"
     },
     "set": {
       "announce": "Erfolg im Chat melden",
@@ -101,14 +170,45 @@
       "retry": "Spieler dürfen erneut öffnen",
       "retryHint": "Erlaubt es Spielern, ein gesperrtes Dokument im Verzeichnis erneut anzuklicken und das Rätsel noch einmal zu öffnen."
     },
+    "slide": {
+      "gap": "Lücke",
+      "hint": "Eine Kachel neben der Lücke antippen, um sie dorthin zu schieben.",
+      "tile": "Kachel {n}"
+    },
     "switch": {
       "hint": "Die Schalter in der richtigen Reihenfolge betätigen. Noch einmal klicken nimmt einen Schalter zurück."
     },
+    "symbol": {
+      "bolt": "Blitz",
+      "crown": "Krone",
+      "drop": "Tropfen",
+      "eye": "Auge",
+      "flame": "Flamme",
+      "heart": "Herz",
+      "key": "Schlüssel",
+      "leaf": "Blatt",
+      "moon": "Mond",
+      "skull": "Totenkopf",
+      "star": "Stern",
+      "sun": "Sonne"
+    },
+    "symbols": {
+      "hint": "Die Symbole in der richtigen Reihenfolge antippen. Der letzte Eintrag lässt sich zurücknehmen.",
+      "undo": "Zurücknehmen"
+    },
     "type": {
+      "cloze": "Lückentext",
       "cryptex": "Kryptex",
       "image": "Bilderrätsel",
+      "match": "Zuordnung",
+      "melody": "Melodie",
+      "nonogram": "Logik-Raster",
       "pin": "PIN-Schloss",
-      "switch": "Schalter-Rätsel"
+      "rings": "Ringe ausrichten",
+      "rotate": "Bildkachel drehen",
+      "slide": "Schiebepuzzle",
+      "switch": "Schalter-Rätsel",
+      "symbols": "Symbol-Tastenfeld"
     },
     "ui": {
       "editPuzzle": "Rätsel bearbeiten",

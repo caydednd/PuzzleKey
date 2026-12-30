@@ -2,7 +2,7 @@
   "id": "puzzlekey",
   "title": "PuzzleKey",
   "description": "Sperrt Journale, Akteure, Gegenstände und Token hinter einem Rätsel. Vier Rätselarten: PIN, Schalterfolge, Kryptex und Bilderrätsel. Der SL stellt das Rätsel, die Gruppe löst es, und erst dann wird der Inhalt freigegeben.",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "license": "MIT",
   "authors": [
     {
@@ -15,7 +15,7 @@
   "bugs": "https://github.com/caydednd/PuzzleKey/issues",
   "changelog": "https://github.com/caydednd/PuzzleKey/releases",
   "manifest": "https://github.com/caydednd/PuzzleKey/releases/latest/download/module.json",
-  "download": "https://github.com/caydednd/PuzzleKey/releases/download/v0.3.0/puzzlekey.zip",
+  "download": "https://github.com/caydednd/PuzzleKey/releases/download/v0.4.0/puzzlekey.zip",
   "compatibility": {
     "minimum": "13",
     "verified": "14.363"

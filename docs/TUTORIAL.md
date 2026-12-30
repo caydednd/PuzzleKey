@@ -18,7 +18,7 @@ einer laufenden Foundry-Welt. Jeder Schritt ist bebildert.
 4. [Das erste Rätsel: ein Journaleintrag mit PIN-Schloss](#4-das-erste-rätsel-ein-journaleintrag-mit-pin-schloss)
 5. [Speichern, Sperren, an die Gruppe schicken](#5-speichern-sperren-an-die-gruppe-schicken)
 6. [So sieht es für die Spieler aus](#6-so-sieht-es-für-die-spieler-aus)
-7. [Die vier Rätselarten im Detail](#7-die-vier-rätselarten-im-detail)
+7. [Die zwölf Rätselarten im Detail](#7-die-zwölf-rätselarten-im-detail)
 8. [Alle Felder im Konfigurationsfenster](#8-alle-felder-im-konfigurationsfenster)
 9. [Moduleinstellungen](#9-moduleinstellungen)
 10. [Makros verwenden](#10-makros-verwenden)
@@ -227,7 +227,7 @@ Gleichzeitig passiert, je nach Einstellung, noch dies:
 
 ---
 
-## 7. Die vier Rätselarten im Detail
+## 7. Die zwölf Rätselarten im Detail
 
 Die Rätselart wählst du ganz oben im Konfigurationsfenster bei **Rätselart**
 (*Puzzle type*). Der Abschnitt darunter wechselt dann automatisch.
@@ -275,6 +275,7 @@ Pfeilen steht – wie bei einem Zahlenschloss am Fahrrad, nur mit Buchstaben.
 | --- | --- |
 | **Lösungswort** (*Solution word*) | Das Wort, z. B. `ROSE`. Umlaute werden zu AE, OE, UE, ß wird zu SS. Für jedes Zeichen entsteht eine Walze. |
 | **Zeichen auf den Walzen** (*Characters on the drums*) | **Buchstaben** (A–Z), **Ziffern** (0–9) oder **beides**. Zeichen, die nicht auf den Walzen stehen, fallen aus dem Lösungswort heraus – ein `É` zum Beispiel. |
+| **Rückmeldelichter** (*Feedback lamps*) | Aus: ein Versuch ist entweder richtig oder falsch. An: nach jedem Fehlversuch zeigt jede Walze ein Licht. |
 | **Vorschau** (*Preview*) | Zeigt dir, was die Walzen am Ende wirklich ergeben müssen, und wie viele es werden. |
 
 Mehr als zwölf Walzen nimmt das Rätsel nicht an; sonst passt es nicht mehr ins
@@ -291,6 +292,20 @@ den beiden Pfeilen.
 Keine Walze startet auf ihrem eigenen Buchstaben – geschenkt bekommt die Gruppe
 also nichts. Erst **Versuchen** (*Try*) prüft das Wort; **Zurücksetzen**
 (*Reset*) verstellt die Walzen neu.
+
+Sind die **Rückmeldelichter** eingeschaltet, trägt jede Walze nach einem
+Fehlversuch ein kleines Licht:
+
+* **grün** – richtiges Zeichen an der richtigen Stelle,
+* **gelb** – das Zeichen kommt im Lösungswort vor, aber woanders,
+* **dunkel** – das Zeichen kommt gar nicht vor.
+
+Unter den Walzen steht dazu eine kleine Legende. Sobald jemand wieder dreht,
+erlöschen die Lichter – sie gehören zu dem Versuch, der sie verdient hat. Das
+macht aus dem Kryptex ein Rätsel nach Art von *Mastermind*: Mit Lichtern findet
+eine Gruppe auch ein Wort, das sie nirgends gelesen hat. Ohne Lichter bleibt es
+ein reines Zahlenschloss. Denk daran, die Versuche dann nicht zu knapp zu
+bemessen.
 
 Gut für: alte Schlösser auf Truhen und Türen, Namen aus einer Inschrift,
 Passwörter aus einem Handout.
@@ -330,6 +345,159 @@ nimmt es wieder heraus. **Versuchen** (*Try*) prüft die Anordnung.
 
 Gut für: Wappen in der richtigen Ordnung, Zeitabläufe, Tarotkarten, Siegel.
 
+### 7.5 Lückentext (*Cloze*)
+
+Die Spieler tragen fehlende Wörter in einen Text ein – wie beim Diktat, nur
+dass die Lücken schon da sind.
+
+| Feld | Bedeutung |
+| --- | --- |
+| **Text mit Lücken** (*Text with gaps*) | Der ganze Text. Alles, was in **eckigen Klammern** steht, wird zur Lücke: `Der [schnelle] braune Fuchs`. Alles andere ist nur Text. |
+| **Groß- und Kleinschreibung beachten** (*Case sensitive*) | Aus: `rose` zählt wie `Rose`. An: es muss genau stimmen. |
+| **Vorschau** (*Preview*) | Zeigt dir die Lösungswörter in ihrer Reihenfolge. |
+
+Leerzeichen am Anfang und Ende einer Eingabe stören nie. Mindestens eine Lücke
+muss es geben, und leere Klammern (`[]`) nimmt das Rätsel nicht an.
+
+Gut für: Inschriften mit abgeblätterten Stellen, Zaubersprüche aus einem
+Folianten, ein Lied, das die Gruppe nur halb kennt.
+
+### 7.6 Symbol-Tastenfeld (*Symbol pad*)
+
+Die Spieler tippen Sinnbilder in der richtigen Folge an – eine Geheimklingel
+mit Bildern statt Ziffern.
+
+| Feld | Bedeutung |
+| --- | --- |
+| **Symbolfolge** (*Symbol sequence*) | Die Lösung, als Namen mit Leerzeichen dazwischen: `Sonne Mond Schlüssel Krone`. Deutsche und englische Namen gehen beide. |
+| **Zusätzliche Symbole auf dem Feld** (*Extra symbols on the pad*) | Optional. Symbole, die nur zur Täuschung mit auf dem Feld liegen. Leer lassen füllt das Feld von allein auf. |
+| **Vorschau** (*Preview*) | Zeigt die erkannte Folge, damit du Tippfehler sofort siehst. |
+
+Diese Namen kennt das Rätsel: **Sonne, Mond, Stern, Schlüssel, Krone, Auge,
+Schädel, Flamme, Tropfen, Blatt, Blitz, Herz**. Ein unbekannter Name wird beim
+Speichern gemeldet.
+
+In der Spieleransicht liegen die Symbole als Tasten unter einer Reihe von
+Feldern; jeder Druck legt ein Symbol ins nächste Feld, **Zurück** (*Undo*) nimmt
+das letzte wieder weg.
+
+Gut für: Götterzeichen an einer Tempeltür, Runen auf einem Grabmal, eine
+Klingelfolge, die irgendwo notiert steht.
+
+### 7.7 Kachel drehen (*Rotate tiles*)
+
+Ein Bild ist in Kacheln zerschnitten, und jede Kachel ist verdreht. Die Spieler
+stellen sie durch Klicken wieder gerade.
+
+| Feld | Bedeutung |
+| --- | --- |
+| **Bild** (*Image*) | Pfad zu einem Bild, am besten quadratisch. Der Knopf daneben öffnet den Dateibrowser von Foundry. Leer gelassen zeigt jede Kachel einen Pfeil statt eines Bildausschnitts – das reicht für ein schlichtes Rätsel völlig. |
+| **Rastergröße** (*Grid size*) | 2 bis 5. `3` ergibt neun Kacheln und ist eine gute Länge. |
+
+Jeder Klick dreht eine Kachel um 90 Grad. Gelöst ist es, wenn **alle** Kacheln
+wieder gerade stehen; keine startet von allein richtig herum.
+
+Gut für: ein Mosaik im Tempelboden, ein zerlegtes Wappen, ein Gemälde, das
+jemand zerschnitten hat.
+
+### 7.8 Schiebepuzzle (*Sliding puzzle*)
+
+Das bekannte Schiebespiel: Kacheln rutschen über die eine freie Lücke, bis die
+Ordnung stimmt.
+
+| Feld | Bedeutung |
+| --- | --- |
+| **Bild** (*Image*) | Optional, wie bei *Kachel drehen*. Ohne Bild tragen die Kacheln Zahlen. |
+| **Rastergröße** (*Grid size*) | `3` (acht Kacheln) oder `4` (fünfzehn Kacheln). Vier mal vier dauert deutlich länger. |
+
+Ein Klick auf eine Kachel neben der Lücke schiebt sie hinein. PuzzleKey mischt
+so, dass das Brett immer lösbar ist – und nie schon gelöst beginnt.
+
+Gut für: eine Schiebetür mit Mechanik, ein Steinrelief, einen Zeitvertreib
+zwischen zwei Kämpfen. Rechne mit ein paar Minuten am Tisch.
+
+### 7.9 Ringe ausrichten (*Align rings*)
+
+Mehrere Ringe liegen ineinander, jeder mit einer Kerbe. Die Spieler drehen sie,
+bis alle Kerben unter dem Zeiger stehen.
+
+| Feld | Bedeutung |
+| --- | --- |
+| **Anzahl Ringe** (*Number of rings*) | 2 bis 5. |
+| **Rasten je Ring** (*Steps per ring*) | 4 bis 16. Mehr Rasten heißt mehr Drehen. `8` ist ein guter Anfang. |
+
+Unter der Scheibe steht für jeden Ring ein Paar Pfeile, links und rechts herum.
+Ein Ring, dessen Kerbe sitzt, färbt sich – so sieht die Gruppe ihren
+Fortschritt. Kein Ring startet an seinem Platz.
+
+Gut für: ein Sternenschloss, ein astronomisches Gerät, das Tor einer
+Zwergenstadt.
+
+### 7.10 Zuordnung (*Matching*)
+
+Links Begriffe, rechts die passenden Gegenstücke. Die Spieler ziehen Linien
+dazwischen.
+
+| Feld | Bedeutung |
+| --- | --- |
+| **Paare** (*Pairs*) | **Ein Paar pro Zeile**, Gleichheitszeichen dazwischen: `Sonne = Tag`. Mindestens zwei Paare. |
+| **Vorschau** (*Preview*) | Zeigt die erkannten Paare. |
+
+Die rechte Spalte wird gemischt. Ein Klick links, ein Klick rechts, und die
+Linie steht; ein Klick auf einen verbundenen Eintrag löst sie wieder. Gelöst ist
+es, wenn **alle** Paare richtig verbunden sind.
+
+Gut für: Götter und ihre Zeichen, Kräuter und ihre Wirkung, Namen und Wappen,
+Verdächtige und ihre Alibis.
+
+### 7.11 Logik-Raster (*Nonogram*)
+
+Ein Nonogramm: Die Zahlen am Rand verraten, wie viele Felder in jeder Zeile und
+Spalte zusammenhängend gefüllt sind. Die Spieler malen das Bild aus.
+
+| Feld | Bedeutung |
+| --- | --- |
+| **Muster** (*Pattern*) | Das Bild, Zeile für Zeile. `#` ist ein gefülltes Feld, `.` ein leeres. Höchstens 10 × 10. |
+| **Vorschau** (*Preview*) | Zeigt das Muster und die Zahlen, die daraus entstehen. |
+
+So sieht ein Kreuz aus:
+
+```
+..#..
+.###.
+#####
+.###.
+..#..
+```
+
+Ein Klick füllt ein Feld, der nächste macht ein Kreuz daraus (als Merkhilfe für
+„hier bestimmt nicht"), der dritte leert es wieder. Gezählt werden nur die
+gefüllten Felder.
+
+Gut für: eine Karte, die erst beim Ausmalen Sinn ergibt, ein Siegel, ein
+Buchstabe als Hinweis auf das nächste Rätsel. Nichts für eilige Runden –
+Nonogramme brauchen Ruhe.
+
+### 7.12 Melodie (*Melody*)
+
+Die Spieler spielen eine Tonfolge auf sieben Tasten nach. Jede Taste klingt
+wirklich.
+
+| Feld | Bedeutung |
+| --- | --- |
+| **Tonfolge** (*Melody*) | Die Töne als Buchstaben, z. B. `D F C A`. Erlaubt sind **C, D, E, F, G, A, H/B**; Trennzeichen sind beliebig. Höchstens zwölf Töne. |
+| **Vorschau** (*Preview*) | Zeigt die erkannte Folge. |
+
+Die Töne erzeugt der Browser selbst, es wird also keine Tondatei gebraucht. Wer
+den Ton nicht hören kann oder mag, sieht jeden Anschlag auch als Buchstaben im
+Anzeigefeld; **Zurück** (*Undo*) nimmt den letzten weg.
+
+> **Hinweis:** Manche Browser erlauben Ton erst, nachdem im Fenster einmal
+> geklickt wurde. Der erste Tastendruck bleibt deshalb hin und wieder stumm.
+
+Gut für: eine Spieluhr, eine Orgel in der Kapelle, ein Lied, das ein NSC
+vorgesummt hat.
+
 ---
 
 ## 8. Alle Felder im Konfigurationsfenster
@@ -338,7 +506,7 @@ Diese Felder gibt es bei **jeder** Rätselart:
 
 | Feld | Bedeutung |
 | --- | --- |
-| **Rätselart** (*Puzzle type*) | Wechselt zwischen den vier Arten. Die Einstellungen der anderen Arten bleiben dabei erhalten. |
+| **Rätselart** (*Puzzle type*) | Wechselt zwischen den zwölf Arten. Die Einstellungen der anderen Arten bleiben dabei erhalten. |
 | **Überschrift** (*Heading*) | Die Überschrift im Rätselfenster. Leer gelassen nimmt PuzzleKey den Namen des Dokuments. |
 | **Beschreibung für die Spieler** (*Description for the players*) | Stimmungstext, der im Rätselfenster über dem Rätsel steht. Darf leer bleiben. |
 | **Versuche** (*Attempts*) | `0` bedeutet unbegrenzt. Bei einer anderen Zahl sehen die Spieler, wie viele Versuche ihnen bleiben. Sind sie aufgebraucht, nimmt das Rätsel keine Antworten mehr an, bis du im Konfigurationsfenster auf **Versuche freigeben** klickst. Dabei läuft auch das Fehlschlag-Makro. |

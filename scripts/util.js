@@ -40,3 +40,45 @@ export function sameAnswer(a, b) {
 export function uid() {
   return foundry.utils.randomID(10);
 }
+
+/**
+ * Somewhere to keep what a player has set up so far. A wrong answer re-renders
+ * the whole dialog, and nobody wants to dial a cryptex or re-solve half a
+ * sliding puzzle because of it, so the state lives on the application and
+ * survives the redraw. Reset is what throws it away.
+ *
+ * `valid` guards against a stale shape: the GM may have changed the puzzle
+ * since, in which case the kept state no longer fits and a fresh one is made.
+ */
+export function keep(app, key, make, valid) {
+  if (!app) return make();
+  if (!app._pkState) app._pkState = {};
+  const held = app._pkState[key];
+  const fits = held !== undefined && held !== null && (!valid || valid(held));
+  if (!fits) app._pkState[key] = make();
+  return app._pkState[key];
+}
+
+/** Throw away kept state: one key, or everything. */
+export function forget(app, key) {
+  if (!app?._pkState) return;
+  if (key) delete app._pkState[key];
+  else app._pkState = {};
+}
+
+/** A whole number from a form field, clamped to a range. */
+export function clampInt(value, min, max, fallback) {
+  const n = Number.parseInt(String(value ?? '').trim(), 10);
+  if (!Number.isInteger(n)) return fallback;
+  return Math.min(max, Math.max(min, n));
+}
+
+/**
+ * The lock a dialog is showing, read straight off the document.
+ *
+ * The puzzle modules cannot import locks.js for this: locks.js imports the
+ * puzzle registry, so the import would run in a circle.
+ */
+export function lockOf(app) {
+  return app?.document?.getFlag?.(MODULE_ID, 'lock') ?? null;
+}

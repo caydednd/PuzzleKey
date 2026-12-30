@@ -2,24 +2,44 @@
   "PUZZLEKEY": {
     "cfg": {
       "attemptsUsed": "Attempts: {used} of {max}",
+      "caseSensitive": "Match upper and lower case",
+      "caseSensitiveHint": "Normally either is fine, and spaces at the edges do not count.",
       "charset": "Character set",
       "charsetAlnum": "Letters and numbers",
       "charsetAlpha": "Letters (A–Z)",
       "charsetHint": "What the drums carry. Characters missing from it drop out of the solution word.",
       "charsetNum": "Numbers (0–9)",
       "close": "Close",
+      "clozePreviewHint": "{n} gaps.",
+      "clozeText": "Text with gaps",
+      "clozeTextHint": "Anything in square brackets becomes a gap: The [quick] brown fox. The word in the brackets is the answer.",
       "cryptexPreviewHint": "{n} drums.",
       "digitsOnly": "Digits only",
       "digitsOnlyHint": "Shows players a numeric field instead of a text field.",
       "flavour": "Description for the players",
+      "gridSize": "Tiles per side",
+      "gridSizeHint": "Between 2 and 5. Three by three is a good start.",
+      "image": "Image",
       "images": "Images in the correct order",
       "imagesHint": "One path per line, relative to the Foundry data directory. The order here is the solution.",
+      "lamps": "Feedback lights",
+      "lampsHint": "After every wrong answer each drum shows a light: green for the right character in the right place, amber for one that belongs somewhere else, dark for one that does not occur at all.",
       "lock": "Lock",
       "macroPlaceholder": "Name or ID",
+      "matchPairs": "Pairs",
+      "matchPairsHint": "One pair per line, the two halves split by an equals sign: Sun = Day.",
+      "matchPreviewHint": "{n} pairs. The right column is shuffled.",
       "maxAttempts": "Attempts",
       "maxAttemptsHint": "0 means unlimited. Once the attempts run out, the puzzle takes no more answers until you hand it back here. The failure macro runs as well.",
+      "melody": "Melody",
+      "melodyHint": "The notes C to B, split by spaces: D F C A.",
+      "melodyPreviewHint": "{n} notes. Players also see every note they play as a letter, in case it stays silent.",
+      "nonoPattern": "Pattern",
+      "nonoPatternHint": "One line per row of the grid: # for a filled cell, a dot for an empty one. At most 10 by 10.",
+      "nonoPreviewHint": "{n} filled cells.",
       "onFailure": "Macro on failure",
       "onSuccess": "Macro on success",
+      "pick": "Pick an image",
       "preview": "Preview",
       "push": "Send to everyone",
       "remove": "Remove",
@@ -29,11 +49,18 @@
       "revealOwner": "Owner",
       "revealTo": "Release as",
       "revealToHint": "Only applies if nobody had permissions before. Otherwise the previous permissions are restored.",
+      "ringCount": "Number of rings",
+      "ringCountHint": "Between 2 and 5 rings.",
+      "ringSteps": "Notches per turn",
+      "ringStepsHint": "The more notches, the longer the aligning takes. Eight is a good value.",
+      "rotateImageHint": "A square image works best. Without one the tiles show arrows that all have to point up.",
       "save": "Save",
       "secret": "Solution (PIN)",
       "secretHint": "The string that has to be entered.",
       "secretWord": "Solution word",
       "secretWordHint": "Umlauts become AE, OE, UE, and ß becomes SS. Every character gets a drum.",
+      "slideImageHint": "Without an image the tiles show numbers that have to be put back in order.",
+      "slideSizeHint": "Three by three takes a few minutes, four by four a good deal longer.",
       "slotLabels": "Slot labels",
       "slotLabelsHint": "Optional, comma separated. Leave empty for plain numbering.",
       "stateBlocked": "Attempts used up — the puzzle takes no more answers.",
@@ -45,15 +72,26 @@
       "switchLabelsHint": "Comma separated, in the order they are shown.",
       "switchOrder": "Correct order",
       "switchOrderHint": "Position numbers, comma separated. 1 is the first switch at the top. Example: 3, 1, 4, 2",
+      "symbolCode": "Order of the symbols",
+      "symbolCodeHint": "Separate the names with spaces or commas. These are available: {list}",
+      "symbolPad": "Symbols on the pad",
+      "symbolPadHint": "Leave empty for all twelve. Otherwise only these, plus the symbols of the answer.",
+      "symbolPreviewHint": "{n} symbols in the answer.",
       "test": "Preview",
       "title": "Heading",
       "type": "Puzzle type",
       "unlock": "Release"
     },
+    "cloze": {
+      "gap": "Gap {n}"
+    },
     "cryptex": {
       "dial": "Drum {n}",
       "down": "Turn drum {n} down",
       "hint": "Turn the drums until the solution word stands between the pointers.",
+      "lampAbsent": "Does not occur",
+      "lampExact": "Right character, right place",
+      "lampPresent": "Occurs, but elsewhere",
       "up": "Turn drum {n} up"
     },
     "dlg": {
@@ -67,20 +105,37 @@
       "wrong": "That was not right."
     },
     "err": {
+      "emptyGap": "One gap is empty. Every pair of brackets holds the word to find.",
       "gone": "This document no longer exists.",
       "imagesCount": "Give at least two images.",
+      "longMelody": "More than twelve notes are hard to remember.",
+      "matchPairs": "It takes at least two pairs, one per line with an equals sign.",
       "noCryptexChars": "The solution word needs at least one character from the chosen set.",
+      "noGaps": "The text needs at least one gap in square brackets.",
       "noLock": "There is no puzzle on this document.",
+      "nonoBig": "More than 10 by 10 cells will not fit the window.",
+      "nonoBlank": "Not a single cell of the pattern is filled.",
+      "nonoEmpty": "The pattern needs at least one line.",
+      "noNotes": "The melody needs at least one note between C and B.",
       "noSecret": "Please enter a solution.",
+      "noSymbols": "Please name at least one symbol as the answer.",
       "notLockable": "PuzzleKey cannot lock this kind of document.",
       "switchLabels": "Give at least two switches.",
       "switchOrderDup": "The order lists a switch twice.",
       "switchOrderEmpty": "Please give the correct order.",
       "switchOrderRange": "The order names switch {n}, which does not exist.",
-      "tooManyDials": "More than 12 drums do not fit the window."
+      "tooManyDials": "More than 12 drums do not fit the window.",
+      "unknownSymbol": "Unknown symbol: {name}"
     },
     "image": {
       "hint": "Drag the images into the slots. Dragging an image back to the tray takes it out again."
+    },
+    "match": {
+      "hint": "Tap one on the left, then one on the right. A second tap undoes the line."
+    },
+    "melody": {
+      "hint": "Play the melody on the chimes. Every note also shows up as a letter.",
+      "undo": "Take back the last note"
     },
     "msg": {
       "attemptsReset": "The attempts are available again.",
@@ -92,8 +147,22 @@
       "solved": "The puzzle on \"{name}\" is solved.",
       "solvedBy": "{who} solved the puzzle on \"{name}\"."
     },
+    "nonogram": {
+      "cell": "Row {r}, column {c}",
+      "hint": "The numbers say how many cells in a row are filled. The first click fills, the second crosses out, the third clears."
+    },
     "pin": {
       "placeholder": "Enter the code"
+    },
+    "rings": {
+      "hint": "Every notch has to sit under the pointer.",
+      "left": "Ring {n} to the left",
+      "right": "Ring {n} to the right",
+      "ring": "Ring {n}"
+    },
+    "rotate": {
+      "hint": "Every click turns a tile a quarter turn. The picture has to line up again.",
+      "tile": "Tile {n}"
     },
     "set": {
       "announce": "Announce success in chat",
@@ -101,14 +170,45 @@
       "retry": "Players may reopen",
       "retryHint": "Lets players click a locked document in the directory again and reopen the puzzle."
     },
+    "slide": {
+      "gap": "Gap",
+      "hint": "Tap a tile next to the gap to slide it there.",
+      "tile": "Tile {n}"
+    },
     "switch": {
       "hint": "Flip the switches in the correct order. Clicking again takes a switch back."
     },
+    "symbol": {
+      "bolt": "Bolt",
+      "crown": "Crown",
+      "drop": "Drop",
+      "eye": "Eye",
+      "flame": "Flame",
+      "heart": "Heart",
+      "key": "Key",
+      "leaf": "Leaf",
+      "moon": "Moon",
+      "skull": "Skull",
+      "star": "Star",
+      "sun": "Sun"
+    },
+    "symbols": {
+      "hint": "Tap the symbols in the right order. The last one can be taken back.",
+      "undo": "Undo"
+    },
     "type": {
+      "cloze": "Fill in the blanks",
       "cryptex": "Cryptex",
       "image": "Image puzzle",
+      "match": "Matching",
+      "melody": "Melody",
+      "nonogram": "Logic grid",
       "pin": "PIN lock",
-      "switch": "Switch puzzle"
+      "rings": "Align the rings",
+      "rotate": "Turn the tiles",
+      "slide": "Sliding puzzle",
+      "switch": "Switch puzzle",
+      "symbols": "Symbol keypad"
     },
     "ui": {
       "editPuzzle": "Edit puzzle",

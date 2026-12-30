@@ -1,4 +1,4 @@
-import { MODULE_ID, SOCKET, esc, t } from '../util.js';
+import { MODULE_ID, SOCKET, esc, t, forget } from '../util.js';
 import { getType } from '../puzzles/index.js';
 import { getLock, release, registerFailure } from '../locks.js';
 
@@ -126,7 +126,7 @@ export class PuzzleDialog extends ApplicationV2 {
 
     const puzzle = getType(lock.type);
 
-    if (puzzle.check(lock.config ?? {}, root)) {
+    if (puzzle.check(lock.config ?? {}, root, this)) {
       this.done = true;
       this.message = null;
       await this.render();
@@ -154,6 +154,7 @@ export class PuzzleDialog extends ApplicationV2 {
     this.message = null;
     // Some puzzles hold what the player has set up so far on the app, so that
     // a wrong answer does not wipe it. Reset is where that is thrown away.
+    forget(this);
     getType(getLock(this.document)?.type).reset?.(this);
     await this.render();
   }
